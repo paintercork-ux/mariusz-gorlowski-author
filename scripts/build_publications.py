@@ -79,7 +79,7 @@ def build(kind, lang):
     if len(featured) > 3:
         raise ValueError("More than three featured items: " + kind)
     chosen = sorted((p for p in posts if p["type"] == kind and
-                     (p["featured"] or (kind == "essay" and p.get("status") == "published"))),
+                     (p["featured"] or p.get("status") == "published")),
                     key=lambda p: p["display_order"])
     rendered = []
     for item in chosen:
