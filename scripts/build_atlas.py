@@ -63,6 +63,7 @@ def map_page(lang):
 <link rel="stylesheet" href="/styles.css">
 {ATLAS_STYLE_LINK}
 <script src="/ai-atlas.js?v=20261120-1" defer></script>
+<script defer src="/author-statistics/collect.js?v=1"></script>
 </head>
 <body class="atlas-view">
 <div class="atlas-page">

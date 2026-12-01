@@ -37,3 +37,28 @@ test('collector disabled and foreign origins rejected',async()=>{
  assert.equal((await worker.fetch(req('/api/collect',{method:'POST',headers:{Origin:'https://evil.example'}}),env)).status,403);
  assert.equal((await worker.fetch(req('/api/logout',{method:'POST',headers:{Origin:'https://evil.example'}}),env)).status,403);
 });
+
+import {readFileSync,readdirSync} from 'node:fs';
+import {resolve,relative} from 'node:path';
+test('every public page contains exactly one collector; opt-out/confirmation pages excluded',()=>{
+ const root=resolve(import.meta.dirname,'..');
+ const selected=p=>['index.html','pl/index.html','privacy.html','pl/privacy.html'].includes(p)||/^(?:pl\/)?(?:writing|qr-finder|contact|curiosity|notebook|ai-guide|seven-faces-of-ai|siedem-twarzy-ai)(?:\/[^/]+)*\/index\.html$/.test(p);
+ const walk=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(x=>x.isDirectory()&&!['.git','node_modules','dist'].includes(x.name)?walk(resolve(dir,x.name)):x.isFile()&&x.name.endsWith('.html')?[resolve(dir,x.name)]:[]);
+ const html=walk(root);
+ for(const p of html){const rel=relative(root,p).replace(/\\/g,'/'),s=readFileSync(p,'utf8'),n=(s.match(/\/author-statistics\/collect\.js\?v=1/g)||[]).length;
+  if(selected(rel))assert.equal(n,1,rel);
+  if(/^author-statistics\/preferences\/|^(?:pl\/)?(?:notifications|powiadomienia|thank-you)/.test(rel))assert.equal(n,0,rel);
+ }
+});
+test('collector ignores owner-marked browsers, privacy controls, and local preview',async()=>{
+ const code=readFileSync(resolve(import.meta.dirname,'../author-statistics/collect.js'),'utf8');
+ function simulate({marked=false,blocked=false,host='mariuszgorlowski.com',dnt='0',click=false}={}){
+  const events=[],handlers={};class FakeElement{closest(sel){return sel==='.atlas-entry'?this:null;}}
+  const location={hostname:host,pathname:'/',search:''},document={referrer:'https://www.linkedin.com/',visibilityState:'visible',prerendering:false,addEventListener:(name,fn)=>handlers[name]=fn};
+  new Function('location','localStorage','navigator','window','document','fetch','URL','URLSearchParams','Element',code)(location,{getItem(){if(blocked)throw Error('blocked');return marked?'1':null;}},{doNotTrack:dnt},{},document,(_,o)=>{events.push(JSON.parse(o.body));return Promise.resolve({ok:true});},URL,URLSearchParams,FakeElement);
+  if(click&&handlers.click)handlers.click({isTrusted:true,target:new FakeElement()});
+  return events;
+ }
+ for(const opts of [{marked:true},{blocked:true},{dnt:'1'},{host:'localhost'}])assert.deepEqual(simulate(opts),[]);
+ assert.deepEqual(simulate({click:true}),[{kind:'page',path:'/',source:'linkedin'},{kind:'desk',path:'/',source:'linkedin',action:'map'}]);
+});

@@ -56,6 +56,7 @@ for lang in ('en', 'pl'):
 <link rel="stylesheet" href="/styles.css?v=20261117-lang-gold-1">
 <link rel="stylesheet" href="/notebook.css?v=20261119-book-6">
 <script type="module" src="/notebook.js?v=20261119-book-6"></script>
+<script defer src="/author-statistics/collect.js?v=1"></script>
 </head><body data-notebook-auto-open><main class="notebook-fallback">{body}</main></body></html>
 '''
     (path / 'index.html').write_text(document)

@@ -238,6 +238,7 @@ def reader_html(item, lang, translations, render_body, date_label, next_item, qu
 <script src="/reader.js?v={reader_version}" defer></script>
 {quote_script}
 {newsletter_head}<script type="application/ld+json">{structured}</script>
+<script defer src="/author-statistics/collect.js?v=1"></script>
 </head><body class="essay-reader">
 <a class="reader-skip" href="#essay">{skip}</a>
 <header class="reader-topbar"><div class="reader-topbar-inner">
