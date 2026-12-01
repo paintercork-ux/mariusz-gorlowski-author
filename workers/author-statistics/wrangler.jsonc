@@ -1,0 +1,25 @@
+{
+  "name": "mariusz-author-statistics",
+  "main": "index.mjs",
+  "compatibility_date": "2026-11-19",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "observability": {
+    "enabled": false
+  },
+  "vars": {
+    "COLLECT_ENABLED": "0",
+    "STARTED_ON": ""
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mariusz-author-statistics",
+      "database_id": "REPLACE_WITH_NEW_D1_DATABASE_ID"
+    }
+  ]
+}
