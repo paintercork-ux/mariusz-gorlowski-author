@@ -62,3 +62,46 @@ test('collector requires consent, ignores owner-marked browsers, privacy control
  for(const opts of [{marked:true},{blocked:true},{dnt:'1'},{host:'localhost'},{consent:null},{consent:'no'},{expired:true}])assert.deepEqual(simulate({...opts,click:true}),[]);
  assert.deepEqual(simulate({click:true}),[{kind:'page',path:'/',source:'linkedin',consent:'granted'},{kind:'desk',path:'/',source:'linkedin',consent:'granted',action:'map'}]);
 });
+
+
+function exerciseConsent(code,{path='/pl/',initial=null,owner=false,choose=null,clickDesk=true}={}){
+ const events=[],handlers={},store=new Map();
+ if(initial)store.set('author-statistics-consent-v1',JSON.stringify({value:initial,expires:Date.now()+60000}));
+ if(owner)store.set('author-statistics-excluded-v1','1');
+ class Elem{
+  constructor(tag){this.tagName=tag;this.children=[];this.dataset={};this.handlers={};this.textContent='';this.className='';}
+  append(...items){for(const x of items){x.parent=this;this.children.push(x);}}
+  remove(){if(this.parent)this.parent.children=this.parent.children.filter(x=>x!==this);}
+  setAttribute(key,val){this[key]=val;}
+  addEventListener(key,fn){this.handlers[key]=fn;}
+  closest(sel){return sel==='.atlas-entry'&&this.tagName==='desk'?this:null;}
+ }
+ const body=new Elem('body'),head=new Elem('head'),footer=new Elem('footer');body.append(footer);
+ const doc={body,head,referrer:'https://www.facebook.com/',visibilityState:'visible',prerendering:false,createElement:t=>new Elem(t),querySelector:s=>s==='footer'?footer:null,addEventListener:(key,fn)=>handlers[key]=fn};
+ const storage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)};
+ new Function('location','localStorage','navigator','window','document','fetch','URL','URLSearchParams','Element',code)({hostname:'mariuszgorlowski.com',pathname:path,search:''},storage,{}, {},doc,(_,o)=>{events.push(JSON.parse(o.body));return Promise.resolve({ok:true});},class {constructor(u){this.hostname=u.split('/')[2];}},class{get(){return null}},Elem);
+ const all=node=>[node,...node.children.flatMap(all)],initialNodes=all(body),banner=initialNodes.find(e=>e.className==='author-stats-consent');
+ const before=events.length,buttons=initialNodes.filter(e=>e.tagName==='button').map(e=>({label:e.textContent,choice:e.dataset.choice})),details=initialNodes.some(e=>e.tagName==='details'),heading=initialNodes.find(e=>e.tagName==='strong')?.textContent;
+ if(choose){const b=initialNodes.find(e=>e.dataset.choice===choose);if(!b)throw Error('Missing button');b.handlers.click();}
+ if(clickDesk&&handlers.click)handlers.click({isTrusted:true,target:new Elem('desk')});
+ return {before,events,banner:!!banner,remainingBanner:all(body).some(e=>e.className==='author-stats-consent'),buttons,details,heading,footerLink:footer.children.length===1,stored:JSON.parse(store.get('author-statistics-consent-v1')||'null')};
+}
+
+test('bilingual consent banner and actual button interactions',()=>{
+ const code=readFileSync(resolve(import.meta.dirname,'../author-statistics/collect.js'),'utf8');
+ const pl=exerciseConsent(code,{choose:'yes'}),en=exerciseConsent(code,{path:'/',choose:'no'});
+ assert.equal(pl.heading,'Cookies i prywatność');
+ assert.deepEqual(pl.buttons.map(b=>b.label),['Akceptuję','Odrzucam']);
+ assert.equal(en.heading,'Cookies and privacy');
+ assert.deepEqual(en.buttons.map(b=>b.label),['Accept','Decline']);
+ assert.equal(pl.before,0);assert.deepEqual(pl.events.map(e=>e.kind),['page','desk']);
+ assert.equal(en.before,0);assert.deepEqual(en.events,[]);assert.equal(en.stored.value,'no');
+ assert.equal(pl.remainingBanner,false);assert.equal(en.remainingBanner,false);
+ assert.equal(pl.details,true);assert.equal(en.details,true);assert.equal(pl.footerLink,true);
+ const owner=exerciseConsent(code,{owner:true,initial:'yes'});
+ assert.equal(owner.banner,false);assert.deepEqual(owner.events,[]);
+ const declined=exerciseConsent(code,{initial:'no'});
+ assert.equal(declined.banner,false);assert.deepEqual(declined.events,[]);
+ const undecided=exerciseConsent(code,{});
+ assert.equal(undecided.banner,true);assert.deepEqual(undecided.events,[]);
+});

@@ -37,7 +37,19 @@ function sourceLabel(utm,host){
   try{void fetch(endpoint,{method:'POST',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload),keepalive:true}).catch(()=>{});return true;}catch{return false;}
  }
  function view(){if(counted||status()!=='yes'||document.visibilityState!=='visible'||document.prerendering)return;counted=send('page');}
- const labels=pl?{title:'Pomóż nam poznawać zainteresowania czytelników',desc:'Czy zgadzasz się na zbiorczy pomiar odsłon i kliknięć? Bez reklamowych trackerów, bez identyfikowania Ciebie. Odmowa nie ogranicza dostępu.',yes:'Zezwól',no:'Nie zezwalaj',settings:'Ustawienia pomiaru',privacy:'Prywatność'}:{title:'Help us understand what readers find interesting',desc:'Allow aggregate measurement of page views and clicks? No advertising trackers or individual visitor identifiers. Declining does not limit access.',yes:'Allow',no:'Decline',settings:'Analytics preferences',privacy:'Privacy'};
+ const labels=pl?{
+  title:'Cookies i prywatność',
+  desc:'Szanujemy Twoją prywatność. Korzystamy z opcjonalnych statystyk, aby lepiej poznawać zainteresowania naszych czytelników. Nie używamy reklamowych trackerów ani indywidualnych identyfikatorów odwiedzających.',
+  yes:'Akceptuję',no:'Odrzucam',settings:'Ustawienia prywatności',privacy:'Polityka prywatności',
+  details:'Polityka prywatności i ustawienia',
+  info:'Opcjonalne statystyki obejmują odsłony, kliknięcia, przybliżony kraj i źródło ruchu. Odmowa nie ogranicza dostępu do strony. Zgodę możesz wycofać w każdej chwili; wybór zapamiętujemy na maksymalnie 180 dni.'
+ }:{
+  title:'Cookies and privacy',
+  desc:'We respect your privacy. We use optional statistics to better understand our readers’ interests. We do not use advertising trackers or individual visitor identifiers.',
+  yes:'Accept',no:'Decline',settings:'Privacy settings',privacy:'Privacy policy',
+  details:'Privacy policy and settings',
+  info:'Optional statistics include page views, clicks, approximate country and traffic source. Declining does not restrict access to the site. You can withdraw consent at any time; your choice is remembered for up to 180 days.'
+ };
  function make(tag,cls,content){const e=document.createElement(tag);if(cls)e.className=cls;if(content)e.textContent=content;return e;}
  function preferenceUI(){
   if(!document.body||!document.head||!document.createElement)return;
@@ -48,13 +60,17 @@ function sourceLabel(utm,host){
   if(status()!=='unset')return;
   const aside=make('aside','author-stats-consent');aside.setAttribute('role','region');aside.setAttribute('aria-label',labels.title);
   const box=make('div','author-stats-consent-inner');
-  const copy=make('div','author-stats-consent-copy'),title=make('strong','',labels.title),desc=make('p','',labels.desc),link=make('a','',labels.privacy);link.href=pl?'/pl/privacy.html':'/privacy.html';
-  copy.append(title,desc,link);
+  const copy=make('div','author-stats-consent-copy'),title=make('strong','',labels.title),desc=make('p','',labels.desc);
+  copy.append(title,desc);
   const buttons=make('div','author-stats-consent-actions'),no=make('button','',labels.no),yes=make('button','',labels.yes);
-  no.type=yes.type='button';
+  no.type=yes.type='button';no.dataset.choice='no';yes.dataset.choice='yes';
   no.addEventListener('click',()=>{choose('no');aside.remove();});
   yes.addEventListener('click',()=>{const allowed=choose('yes');aside.remove();if(allowed)view();});
-  buttons.append(no,yes);box.append(copy,buttons);aside.append(box);document.body.append(aside);
+  const details=make('details','author-stats-consent-details'),summary=make('summary','',labels.details),info=make('p','',labels.info);
+  const links=make('div','author-stats-consent-links'),privacy=make('a','',labels.privacy),settings=make('a','',labels.settings);
+  privacy.href=pl?'/pl/privacy.html':'/privacy.html';settings.href='/author-statistics/preferences/';
+  links.append(privacy,settings);details.append(summary,info,links);
+  buttons.append(yes,no);box.append(copy,buttons,details);aside.append(box);document.body.append(aside);
  }
  preferenceUI();view();document.addEventListener('visibilitychange',view,{passive:true});document.addEventListener('prerenderingchange',view,{passive:true});
  window.addEventListener?.('storage',e=>{if(e.key===choiceKey||e.key===marker)view();});
