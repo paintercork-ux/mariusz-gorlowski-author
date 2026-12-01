@@ -50,15 +50,15 @@ test('every public page contains exactly one collector; opt-out/confirmation pag
   if(/^author-statistics\/preferences\/|^(?:pl\/)?(?:notifications|powiadomienia|thank-you)/.test(rel))assert.equal(n,0,rel);
  }
 });
-test('collector ignores owner-marked browsers, privacy controls, and local preview',async()=>{
+test('collector requires consent, ignores owner-marked browsers, privacy controls, and local preview',async()=>{
  const code=readFileSync(resolve(import.meta.dirname,'../author-statistics/collect.js'),'utf8');
- function simulate({marked=false,blocked=false,host='mariuszgorlowski.com',dnt='0',click=false}={}){
+ function simulate({marked=false,blocked=false,host='mariuszgorlowski.com',dnt='0',click=false,consent='yes',expired=false}={}){
   const events=[],handlers={};class FakeElement{closest(sel){return sel==='.atlas-entry'?this:null;}}
   const location={hostname:host,pathname:'/',search:''},document={referrer:'https://www.linkedin.com/',visibilityState:'visible',prerendering:false,addEventListener:(name,fn)=>handlers[name]=fn};
-  new Function('location','localStorage','navigator','window','document','fetch','URL','URLSearchParams','Element',code)(location,{getItem(){if(blocked)throw Error('blocked');return marked?'1':null;}},{doNotTrack:dnt},{},document,(_,o)=>{events.push(JSON.parse(o.body));return Promise.resolve({ok:true});},URL,URLSearchParams,FakeElement);
+  new Function('location','localStorage','navigator','window','document','fetch','URL','URLSearchParams','Element',code)(location,{getItem(key){if(blocked)throw Error('blocked');if(key.endsWith('excluded-v1'))return marked?'1':null;return consent?JSON.stringify({value:consent,expires:Date.now()+(expired?-1:60000)}):null;}},{doNotTrack:dnt},{},document,(_,o)=>{events.push(JSON.parse(o.body));return Promise.resolve({ok:true});},URL,URLSearchParams,FakeElement);
   if(click&&handlers.click)handlers.click({isTrusted:true,target:new FakeElement()});
   return events;
  }
- for(const opts of [{marked:true},{blocked:true},{dnt:'1'},{host:'localhost'}])assert.deepEqual(simulate(opts),[]);
- assert.deepEqual(simulate({click:true}),[{kind:'page',path:'/',source:'linkedin'},{kind:'desk',path:'/',source:'linkedin',action:'map'}]);
+ for(const opts of [{marked:true},{blocked:true},{dnt:'1'},{host:'localhost'},{consent:null},{consent:'no'},{expired:true}])assert.deepEqual(simulate({...opts,click:true}),[]);
+ assert.deepEqual(simulate({click:true}),[{kind:'page',path:'/',source:'linkedin',consent:'granted'},{kind:'desk',path:'/',source:'linkedin',consent:'granted',action:'map'}]);
 });

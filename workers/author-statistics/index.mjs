@@ -47,6 +47,7 @@ async function collect(req,e){
  if(e.COLLECT_ENABLED!=='1'||!e.DB)return empty(503,c);
  if(req.headers.get('DNT')==='1'||req.headers.get('Sec-GPC')==='1'||req.cf?.botManagement?.verifiedBot||/bot\b|spider|crawler|facebookexternalhit|linkedinbot|preview|headlesschrome/i.test(req.headers.get('User-Agent')||''))return empty(204,c);
  let input;try{input=await body(req,1024);}catch{return empty(400,c);}
+ if(input?.consent!=='granted')return empty(400,c);
  if(!await permitPath(normalisePath(input?.path)))return empty(400,c);
  const x=eventShape(input,paths,req.cf?.country);if(!x)return empty(400,c);
  try{await e.DB.prepare('INSERT INTO daily_counts(day,kind,path,action,source,lang,country,n) VALUES(?,?,?,?,?,?,?,1) ON CONFLICT(day,kind,path,action,source,lang,country) DO UPDATE SET n=n+1').bind(localDay(),x.kind,x.path,x.action,x.source,x.lang,x.country).run();return empty(204,c);}catch{return empty(503,c);}
