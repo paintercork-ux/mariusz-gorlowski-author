@@ -1,0 +1,97 @@
+# Why Learn When You Can Ask AI?
+
+Just a few months earlier, the father had still been reminding his son to do his homework. Now, more and more often, he heard the words, ‘I've already done it.’ What was more, his homework marks were improving.
+
+An excellent mark in history was his latest good result that week. His father was proud. He promised that at the weekend they would buy the headphones the boy had been asking for.
+
+On Saturday, they found them in a shop. They cost €150, and a sign on the shelf read: ‘20% off’.
+
+‘So, how much are we going to pay for them?’ his father asked.
+
+The boy took out his phone, pointed the camera at the price and began typing. His father glanced over his shoulder. He was not using a calculator. He had sent a photograph to an AI system, asking how much the headphones would cost after the discount.
+
+‘Wait a moment. What if you had to work it out yourself? What's ten per cent of 150 euros?’
+
+The boy thought for a moment.
+
+‘I don't know, Dad.’
+
+His father assumed that his son was struggling with percentages. That evening, however, he remembered the excellent mark in history. The essay had been about the Industrial Revolution. He asked his son why people had begun moving from the countryside to towns and cities during that period.
+
+‘I don't remember.’
+
+‘But you only recently wrote an essay about it.’
+
+‘Yeah, but AI helped me.’
+
+They sat down at the computer and went through the homework from the previous few weeks. It was difficult to find a single assignment for which the boy had not used artificial intelligence. Sometimes he had simply asked it to improve his writing. At other times, he had asked it to solve a problem or write an entire essay.
+
+The boy saw nothing unusual about this. After all, he was completing every assignment, and his marks were getting better.
+
+‘Dad, why should I spend an entire weekend on something I can do in five minutes?’
+
+‘So that you learn something.’
+
+‘But why do I need to learn it if I can always ask?’
+
+The father was about to tell him that once he grew up, no one would do his work for him.
+
+He hesitated.
+
+That was precisely what he could no longer be sure of.
+
+---
+
+This story is fictional. Yet when I think about it, I am reminded of my own schooldays.
+
+When I was at school, writing an essay was a very different experience. I would open an encyclopaedia, search for information, try to organise it and bring it together into something coherent. I often spent hours on a single assignment, sometimes an entire weekend. Afterwards, I would copy it out by hand, occasionally several times.
+
+Many years have passed since then, and I can still remember some of those essays today.
+
+I do not believe that something becomes valuable simply because it takes a great deal of time. Had the tools we have today been available to me back then, I would probably have been quite happy to use them myself.
+
+But during those hours spent working on an essay, I had to decide what mattered, how different pieces of information fitted together and how to express them in my own words. By the time the essay reached my teacher, much of what I had written was already committed to memory.
+
+Today, a child can obtain a finished essay in a matter of minutes, far better than the one I spent an entire weekend writing.
+
+But does the knowledge come with it?
+
+In 2025, the scientific journal PNAS published a study by Hamsa Bastani and colleagues involving nearly a thousand secondary school pupils in Turkey. Those who used AI that provided ready-made solutions during mathematics practice performed 48 per cent better than pupils who practised without AI. Yet on a subsequent test, which they took independently, their performance was 17 per cent worse.
+
+Among pupils using an AI system designed to guide them towards a solution, no significant decline in test performance was observed. The study examined short-term mathematics learning at a single school.
+
+Better work, then, does not necessarily mean that a pupil has learnt more.
+
+---
+
+But was the father in our story really right?
+
+His son will not grow up in the world we grew up in. Nor will he enter a working world like the one we know today.
+
+Perhaps, ten years from now, artificial intelligence will produce most of the texts, reports and calculations that currently occupy hours of our time. In such a world, will people still be expected to carry out these tasks themselves? Or will it matter more that they know how to ask the right questions and assess the answers they receive?
+
+The boy who is already learning to use AI may have an advantage over someone who does not know how to use it. His father may be demanding skills that were important to his own generation but will no longer carry the same significance for the next.
+
+After all, we have been using calculators for decades. We no longer need to perform every calculation on paper. But if we do not understand what a percentage is, how can we know whether the number on the screen makes sense?
+
+Let us return to that mark in history.
+
+The teacher assessed the essay. The father saw the mark as evidence of his son's progress. The boy believed he had completed his assignment well.
+
+What exactly had he earned that mark for? His knowledge, his ability to use AI, or the quality of the text he handed to his teacher?
+
+Ten years from now, the boy in our story may be working in a profession his father has never even heard of. We do not yet know what skills that world will demand of him.
+
+But one question remains.
+
+**If a machine becomes capable of answering all our questions, will we still be able to judge its answers?**
+
+Mariusz Gorlowski
+
+---
+
+**Research reference:**
+
+Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., & Mariman, R. (2025). *Generative AI without guardrails can harm learning: Evidence from high school mathematics.* Proceedings of the National Academy of Sciences, 122(26), e2422633122. Published online on 25 June 2025.
+
+https://doi.org/10.1073/pnas.2422633122
