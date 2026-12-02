@@ -1,0 +1,33 @@
+name: Isolated essay build check
+on:
+  push:
+    branches:
+      - check/essay-2026-12-03
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run existing publication generator
+        run: python3 scripts/build_publications.py
+      - name: Verify author statistics
+        run: python3 scripts/check_author_statistics.py
+      - name: Existing repository tests
+        run: npm test
+      - name: Build preview
+        run: npm run build:preview
+      - name: Capture generated publication files (preview timestamps only)
+        shell: bash
+        run: |
+          git status --short
+          git add -N -- writing pl/writing
+          git diff --binary > "${RUNNER_TEMP}/essay-preview.patch"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: essay-preview-patch
+          path: ${{ runner.temp }}/essay-preview.patch
+          retention-days: 1
