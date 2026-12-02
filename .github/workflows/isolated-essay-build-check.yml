@@ -1,33 +1,55 @@
-name: Isolated essay build check
+name: Stage verified essay preview on check branch only
 on:
   push:
     branches:
       - check/essay-2026-12-03
-permissions:
-  contents: read
+permissions: {}
 jobs:
-  verify:
+  stage:
+    if: github.ref == 'refs/heads/check/essay-2026-12-03'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Run existing publication generator
-        run: python3 scripts/build_publications.py
-      - name: Verify author statistics
-        run: python3 scripts/check_author_statistics.py
-      - name: Existing repository tests
-        run: npm test
-      - name: Build preview
-        run: npm run build:preview
-      - name: Capture generated publication files (preview timestamps only)
-        shell: bash
-        run: |
-          git status --short
-          git add -N -- writing pl/writing
-          git diff --binary > "${RUNNER_TEMP}/essay-preview.patch"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
           name: essay-preview-patch
-          path: ${{ runner.temp }}/essay-preview.patch
-          retention-days: 1
+          run-id: 46969515192
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/verified-essay
+      - name: Apply exact checked output; preserve production RSS
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/check/essay-2026-12-03
+          patch="$RUNNER_TEMP/verified-essay/essay-preview.patch"
+          git apply --check --exclude=writing/essays/feed.xml --exclude=pl/writing/essays/feed.xml "$patch"
+          git apply --exclude=writing/essays/feed.xml --exclude=pl/writing/essays/feed.xml "$patch"
+          git add -- index.html pl/index.html writing/essays/index.html pl/writing/essays/index.html writing/essays/why-learn-when-you-can-ask-ai/index.html pl/writing/essays/po-co-sie-uczyc-skoro-mozna-zapytac-ai/index.html writing/essays/the-day-we-stop-saying-no/index.html pl/writing/essays/dzien-w-ktorym-przestaniemy-mowic-nie/index.html sitemap.xml
+          python3 - <<'PY'
+          import subprocess
+          expected = {
+              "index.html": "9161ecc",
+              "pl/index.html": "b70de1e",
+              "writing/essays/index.html": "46a7bf1",
+              "pl/writing/essays/index.html": "a105691",
+              "writing/essays/why-learn-when-you-can-ask-ai/index.html": "e4c5d9e80dafe9699029a38c2678df9c811b55b9",
+              "pl/writing/essays/po-co-sie-uczyc-skoro-mozna-zapytac-ai/index.html": "b7335110ffabc5bcff4399f2bf5ecdc28bbbf711",
+              "writing/essays/the-day-we-stop-saying-no/index.html": "d104189",
+              "pl/writing/essays/dzien-w-ktorym-przestaniemy-mowic-nie/index.html": "2c06b62",
+              "sitemap.xml": "b68cc38",
+          }
+          changed = set(subprocess.check_output(["git", "diff", "--cached", "--name-only"], text=True).splitlines())
+          assert changed == set(expected), changed
+          for path, digest in expected.items():
+              actual = subprocess.check_output(["git", "hash-object", path], text=True).strip()
+              assert actual.startswith(digest), (path, actual, digest)
+          assert not subprocess.check_output(["git", "diff", "HEAD", "--", "writing/essays/feed.xml", "pl/writing/essays/feed.xml"])
+          print("Verified exact artifact blobs; feeds unchanged.")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Stage checked generated essay pages without early RSS"
+          git push origin HEAD:refs/heads/check/essay-2026-12-03
