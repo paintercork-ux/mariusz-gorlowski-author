@@ -1,5 +1,21 @@
 [
   {
+    "id": "2026-12-03-why-learn-ai",
+    "type": "essay",
+    "date": "2026-12-02",
+    "title": "Why Learn When You Can Ask AI?",
+    "description": "Today, a child can obtain a finished essay in a matter of minutes, far better than the one I spent an entire weekend writing. But does the knowledge come with it?",
+    "links": [],
+    "status": "published",
+    "featured": true,
+    "display_order": 1,
+    "slug": "why-learn-when-you-can-ask-ai",
+    "image": "/assets/essay-why-learn-ai.webp",
+    "image_alt": "A father watches his son photograph a €150 headphone price with a 20 per cent discount in an electronics shop.",
+    "image_width": 1400,
+    "image_height": 788
+  },
+  {
     "id": "2026-11-30-qr-stickers",
     "type": "qr_finder",
     "date": "2026-11-30",
@@ -33,7 +49,7 @@
     ],
     "status": "published",
     "featured": true,
-    "display_order": 1,
+    "display_order": 2,
     "slug": "can-you-fall-in-love-with-a-machine",
     "image": "/assets/essay-love-machine.webp",
     "image_alt": "A woman raising a glass of wine towards a phone in a miniature armchair at a table set for two.",
@@ -69,7 +85,7 @@
     "links": [],
     "status": "published",
     "featured": true,
-    "display_order": 2,
+    "display_order": 3,
     "slug": "am-i-still-me"
   },
   {
@@ -104,8 +120,8 @@
         "url": "https://www.facebook.com/122101706787546956/posts/122101570203546956"
       }
     ],
-    "featured": true,
-    "display_order": 3,
+    "featured": false,
+    "display_order": 4,
     "status": "published",
     "slug": "what-if-someone-whos-gone-called-you"
   },
@@ -138,7 +154,7 @@
       }
     ],
     "featured": false,
-    "display_order": 4,
+    "display_order": 5,
     "status": "published",
     "slug": "the-day-we-stop-saying-no"
   }
