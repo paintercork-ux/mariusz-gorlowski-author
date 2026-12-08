@@ -1,0 +1,74 @@
+name: Verify and stage approved Curiosity essay
+on:
+  push:
+    branches:
+      - 'check/essay-death-of-curiosity-2026-12-10'
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run existing publication generator
+        run: python3 scripts/build_publications.py
+      - name: Verify author statistics
+        run: python3 scripts/check_author_statistics.py
+      - name: Existing repository tests
+        run: npm test
+      - name: Build preview
+        run: npm run build:preview
+      - name: Validate new readers and preserve earlier data
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, subprocess, xml.etree.ElementTree as ET
+          root = pathlib.Path('.')
+          new = '2026-12-10-death-of-curiosity'
+          posts = json.loads((root/'data/publications.json').read_text())
+          old = json.loads(subprocess.check_output(['git','show','HEAD~2:data/publications.json']))
+          assert posts[0]['id'] == new and posts[0]['status'] == 'published'
+          assert len([p for p in posts if p['type']=='essay']) == 6
+          assert len([p for p in posts if p['type']=='essay' and p['featured']]) == 3
+          assert [p for p in posts if p['type']=='qr_finder'] == [p for p in old if p['type']=='qr_finder']
+          for prefix, slug, title in [('', 'the-death-of-curiosity', 'The Death of Curiosity'), ('pl/', 'smierc-ciekawosci', 'Śmierć ciekawości')]:
+              path = prefix + 'writing/essays/' + slug + '/'
+              reader = (root/path/'index.html').read_text()
+              assert title in reader and 'essay-death-of-curiosity.png' in reader
+              assert 'data-save-quote' in reader and 'data-quote-dialog' in reader
+              assert 'reader-published' in reader and 'data-reader-bookmark' in reader
+              assert '10.1007/s11423-025-10570-2' in reader
+              assert reader.count('/author-statistics/collect.js?v=1') == 1
+              assert path in (root/(prefix+'index.html')).read_text()
+              assert path in (root/(prefix+'writing/essays/index.html')).read_text()
+              assert path in (root/'sitemap.xml').read_text()
+              feed_path = prefix+'writing/essays/feed.xml'
+              feed = ET.parse(feed_path).findall('channel/item')
+              assert feed[0].findtext('title') == title
+              before = ET.fromstring(subprocess.check_output(['git','show','HEAD~2:'+feed_path])).findall('channel/item')
+              assert [(i.findtext('guid'),i.findtext('pubDate')) for i in feed[1:]] == [(i.findtext('guid'),i.findtext('pubDate')) for i in before]
+          print('Bilingual reader, source, quotes, status, archive, home, sitemap and RSS checks passed.')
+          PY
+      - name: Stage only generated publication files in this check branch
+        run: |
+          git status --short
+          python3 - <<'PY'
+          import subprocess
+          allowed = {
+              'index.html','pl/index.html',
+              'writing/essays/index.html','pl/writing/essays/index.html',
+              'writing/essays/feed.xml','pl/writing/essays/feed.xml',
+              'writing/essays/the-death-of-curiosity/index.html',
+              'pl/writing/essays/smierc-ciekawosci/index.html',
+              'writing/essays/the-day-we-stop-saying-no/index.html',
+              'pl/writing/essays/dzien-w-ktorym-przestaniemy-mowic-nie/index.html',
+              'sitemap.xml'
+          }
+          changed = set(subprocess.check_output(['git','diff','--name-only'], text=True).splitlines()) | set(subprocess.check_output(['git','ls-files','--others','--exclude-standard'],text=True).splitlines())
+          assert changed <= allowed, f'Unexpected changes: {changed-allowed}'
+          assert len(changed) == len(allowed), f'Missing generated paths: {allowed-changed}'
+          subprocess.run(['git','add','--',*sorted(changed)],check=True)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Generate and validate bilingual Curiosity publication"
+          git push origin HEAD:refs/heads/check/essay-death-of-curiosity-2026-12-10
