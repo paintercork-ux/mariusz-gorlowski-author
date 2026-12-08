@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Run existing publication generator
         run: python3 scripts/build_publications.py
       - name: Verify author statistics
@@ -25,7 +27,7 @@ jobs:
           root = pathlib.Path('.')
           new = '2026-12-10-death-of-curiosity'
           posts = json.loads((root/'data/publications.json').read_text())
-          old = json.loads(subprocess.check_output(['git','show','HEAD~2:data/publications.json']))
+          old = json.loads(subprocess.check_output(['git','show','e941aaa9e727e301de64c95e42af453b2a65d18c:data/publications.json']))
           assert posts[0]['id'] == new and posts[0]['status'] == 'published'
           assert len([p for p in posts if p['type']=='essay']) == 6
           assert len([p for p in posts if p['type']=='essay' and p['featured']]) == 3
@@ -44,7 +46,7 @@ jobs:
               feed_path = prefix+'writing/essays/feed.xml'
               feed = ET.parse(feed_path).findall('channel/item')
               assert feed[0].findtext('title') == title
-              before = ET.fromstring(subprocess.check_output(['git','show','HEAD~2:'+feed_path])).findall('channel/item')
+              before = ET.fromstring(subprocess.check_output(['git','show','e941aaa9e727e301de64c95e42af453b2a65d18c:'+feed_path])).findall('channel/item')
               assert [(i.findtext('guid'),i.findtext('pubDate')) for i in feed[1:]] == [(i.findtext('guid'),i.findtext('pubDate')) for i in before]
           print('Bilingual reader, source, quotes, status, archive, home, sitemap and RSS checks passed.')
           PY
