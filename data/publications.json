@@ -1,5 +1,21 @@
 [
   {
+    "id": "2026-12-10-death-of-curiosity",
+    "type": "essay",
+    "date": "2026-12-08",
+    "title": "The Death of Curiosity",
+    "description": "After all, no one mourns a loss they regard as progress.",
+    "links": [],
+    "status": "published",
+    "featured": true,
+    "display_order": 1,
+    "slug": "the-death-of-curiosity",
+    "image": "/assets/essay-death-of-curiosity.png",
+    "image_alt": "An elderly man looks into a mirror and sees himself as a boy; a blue notebook and a small fossilised shell lie on the wooden shelf.",
+    "image_width": 1290,
+    "image_height": 1219
+  },
+  {
     "id": "2026-12-03-why-learn-ai",
     "type": "essay",
     "date": "2026-12-02",
@@ -8,7 +24,7 @@
     "links": [],
     "status": "published",
     "featured": true,
-    "display_order": 1,
+    "display_order": 2,
     "slug": "why-learn-when-you-can-ask-ai",
     "image": "/assets/essay-why-learn-ai.webp",
     "image_alt": "A father watches his son photograph a €150 headphone price with a 20 per cent discount in an electronics shop.",
@@ -49,7 +65,7 @@
     ],
     "status": "published",
     "featured": true,
-    "display_order": 2,
+    "display_order": 3,
     "slug": "can-you-fall-in-love-with-a-machine",
     "image": "/assets/essay-love-machine.webp",
     "image_alt": "A woman raising a glass of wine towards a phone in a miniature armchair at a table set for two.",
@@ -84,8 +100,8 @@
     "description": "It took one innocent question to spoil a family dinner.",
     "links": [],
     "status": "published",
-    "featured": true,
-    "display_order": 3,
+    "featured": false,
+    "display_order": 4,
     "slug": "am-i-still-me"
   },
   {
@@ -121,7 +137,7 @@
       }
     ],
     "featured": false,
-    "display_order": 4,
+    "display_order": 5,
     "status": "published",
     "slug": "what-if-someone-whos-gone-called-you"
   },
@@ -154,7 +170,7 @@
       }
     ],
     "featured": false,
-    "display_order": 5,
+    "display_order": 6,
     "status": "published",
     "slug": "the-day-we-stop-saying-no"
   }
