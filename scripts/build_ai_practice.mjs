@@ -1,4 +1,5 @@
 // Render the two language versions of AI in Practice from reviewed content.
+import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,3 +16,10 @@ function renderPage(data,lang,review){
 </head><body class="ap-page">${before}<div class="ap-wrap">${content}${layout.next||""}${layout.after}</body></html>\n`;
 }
 for(const lang of ['pl','en']) for(const review of [null,...data.reviews]) {const dir=resolve(root,lang==='pl'?'pl':'','writing','ai-in-practice',review?.slug||'');mkdirSync(dir,{recursive:true});writeFileSync(resolve(dir,'index.html'),renderPage(data,lang,review),'utf8');}
+
+// Add the archive and every reviewed page to the shared sitemap without duplicates.
+const urls=[];
+for(const lang of ['pl','en']) for(const review of [null,...data.reviews]) {
+  urls.push(data.domain+(lang==='pl'?'/pl':'')+'/writing/ai-in-practice/'+(review?review.slug+'/':''));
+}
+execFileSync('python3',[resolve(root,'scripts/sitemap_urls.py'),resolve(root,'sitemap.xml'),...urls],{stdio:'inherit'});

@@ -1,6 +1,7 @@
 """Build the bilingual article linked from the lamp on the homepage."""
 import json
 import re
+from sitemap_urls import merge_sitemap
 
 from build_atlas import ARTICLES, ROOT, TRANSLATIONS, write_page
 from build_reader_pages import ORIGIN, reader_html, reader_path, sourced_article_body
@@ -22,11 +23,7 @@ def build():
         write_page(path, reader_html(item, lang, translations, lambda _item, _lang: markup, None, next_item, quotes))
         paths.append(path)
 
-    sitemap = ROOT / "sitemap.xml"
-    xml = sitemap.read_text(encoding="utf-8")
-    additions = [f"  <url><loc>{ORIGIN}{path}</loc></url>" for path in paths if f"<loc>{ORIGIN}{path}</loc>" not in xml]
-    if additions:
-        sitemap.write_text(xml.replace("</urlset>", "\n".join(additions) + "\n</urlset>"), encoding="utf-8")
+    merge_sitemap(ROOT / "sitemap.xml", (ORIGIN + path for path in paths))
 
 
 if __name__ == "__main__":

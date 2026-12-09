@@ -1,0 +1,44 @@
+name: SEO and IndexNow
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Offline SEO and repository tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: SEO and IndexNow tests (mocked network)
+        run: python3 -m unittest discover -s tests -p 'test_seo_indexnow.py' -v
+      - name: Existing repository tests
+        run: npm test
+
+  notify:
+    name: IndexNow after successful Pages deployment
+    needs: checks
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Verify deployment and submit changed public URLs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/notify_indexnow.py

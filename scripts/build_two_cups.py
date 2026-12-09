@@ -1,6 +1,7 @@
 """Build the two editions of the short story linked from the cup."""
 from html import escape
 from pathlib import Path
+from sitemap_urls import merge_sitemap
 
 from build_reader_pages import ORIGIN, reader_html, reader_path
 
@@ -41,11 +42,7 @@ def build():
         page.write_text(reader_html(STORY, lang, TRANSLATIONS, story_body, None, None, {}), encoding="utf-8")
         locations.append(ORIGIN + path)
 
-    sitemap = ROOT / "sitemap.xml"
-    xml = sitemap.read_text(encoding="utf-8")
-    additions = [f"  <url><loc>{url}</loc></url>" for url in locations if f"<loc>{url}</loc>" not in xml]
-    if additions:
-        sitemap.write_text(xml.replace("</urlset>", "\n".join(additions) + "\n</urlset>"), encoding="utf-8")
+    merge_sitemap(ROOT / "sitemap.xml", locations)
 
 
 if __name__ == "__main__":
