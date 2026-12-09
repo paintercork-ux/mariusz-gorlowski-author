@@ -3,6 +3,7 @@ from html import escape
 import json
 from pathlib import Path
 import re
+from sitemap_urls import merge_sitemap
 
 from build_reader_pages import ORIGIN, atlas_path, reader_html, reader_path, sourced_article_body
 
@@ -130,11 +131,7 @@ def build():
             next_article = ARTICLES[(index + 1) % len(ARTICLES)]
             write_page(path, reader_html(article, lang, TRANSLATIONS, article_body, None, next_article, QUOTES))
             locations.append(path)
-    sitemap = ROOT / "sitemap.xml"
-    text = sitemap.read_text(encoding="utf-8")
-    additions = [f"  <url><loc>{ORIGIN}{path}</loc></url>" for path in locations if f"<loc>{ORIGIN}{path}</loc>" not in text]
-    if additions:
-        sitemap.write_text(text.replace("</urlset>", "\n".join(additions) + "\n</urlset>"), encoding="utf-8")
+    merge_sitemap(ROOT / "sitemap.xml", (ORIGIN + path for path in locations))
 
 
 if __name__ == "__main__":

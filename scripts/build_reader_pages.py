@@ -2,6 +2,7 @@
 from html import escape
 import json
 import re
+from sitemap_urls import merge_sitemap
 
 ORIGIN = "https://mariuszgorlowski.com"
 
@@ -297,9 +298,4 @@ def write_reading_pages(root, posts, translations, render_body, date_label):
         if count != 1:
             raise RuntimeError("Expected one latest-essay block in " + homepage)
         page.write_text(updated, encoding="utf-8")
-    sitemap = root / "sitemap.xml"
-    xml = sitemap.read_text(encoding="utf-8")
-    additions = [f"  <url><loc>{url}</loc></url>" for url in sitemap_entries if f"<loc>{url}</loc>" not in xml]
-    if additions:
-        xml = xml.replace("</urlset>", "\n".join(additions) + "\n</urlset>")
-        sitemap.write_text(xml, encoding="utf-8")
+    merge_sitemap(root / "sitemap.xml", sitemap_entries)
