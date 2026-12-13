@@ -67,3 +67,14 @@
 .ap-page .v4-detail-intro .ap-shell-title{font-family:var(--serif,Georgia,serif);font-weight:400;letter-spacing:-.045em;font-size:clamp(35px,4.3vw,54px);line-height:1.13;margin:9px 0 8px;color:#1b292e;max-width:none}
 .ap-page .v4-tabs a svg{display:none}@media(min-width:481px){.ap-page .v4-tabs a svg{display:inline-block}}
 
+
+/* Soundcore Work: portrait video, faithful fractional rating and uncropped detail photo. */
+.ap-page .ap-video--short{max-width:380px}
+.ap-page .ap-video--short .ap-video-stage{aspect-ratio:9/16}
+.ap-page .ap-video--short .ap-video-stage img{object-fit:contain}
+.ap-page .ap-stars--fractional{position:relative;display:inline-block;color:#77746e}
+.ap-page .ap-stars--fractional>span{position:absolute;inset:0 auto 0 0;width:76%;overflow:hidden;color:#d8b777;white-space:nowrap;pointer-events:none}
+.ap-page .ap-detail-photo{max-width:340px;margin:20px auto}
+.ap-page .ap-detail-photo img{aspect-ratio:auto;max-height:460px;object-fit:contain;background:#f6f3ec}
+.ap-page .ap-main-photo:has(img[src$="soundcore-front.jpg"]) img{object-fit:contain;background:#181916;aspect-ratio:3/4}
+.ap-page .ap-section>ul{padding-left:24px;line-height:1.75;color:#303b3e;font-size:clamp(16px,1.65vw,18px)}
