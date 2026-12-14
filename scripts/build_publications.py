@@ -98,6 +98,15 @@ def build(kind, lang):
                 f'<a class="v4-read-essay" id="full-{escape(item["id"])}" '
                 f'href="{reader_path(item, lang, pl)}">{read_label}</a>'
             )
+        elif item.get("article_slug"):
+            slug = item["article_slug"]
+            assert re.fullmatch(r"[a-z0-9-]+", slug)
+            prefix = "/pl" if lang == "pl" else ""
+            read_label = "Przeczytaj cały artykuł" if lang == "pl" else "Read the full article"
+            reading_link = (
+                f'<div class="v4-article-links"><a class="v4-qr-read" href="{prefix}/qr-finder/articles/{slug}/">'
+                f'{read_label} <span aria-hidden="true">→</span></a></div>'
+            )
         else:
             reading_link = ""
         label = ("Esej autorski" if lang == "pl" else "Independent essay") if kind == "essay" else "QR FINDER"
