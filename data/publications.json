@@ -1,5 +1,17 @@
 [
   {
+    "id": "2026-12-14-qr-vehicle-book",
+    "type": "qr_finder",
+    "date": "2026-12-14",
+    "title": "QR FINDER – Your Car’s Entire History in One Place",
+    "description": "Discover Vehicle/Service Book: service history, fluids, tyres, mileage, running costs, documents and controlled sharing with your mechanic.",
+    "links": [],
+    "featured": false,
+    "display_order": 0,
+    "status": "published",
+    "article_slug": "vehicle-service-book"
+  },
+  {
     "id": "2026-12-10-death-of-curiosity",
     "type": "essay",
     "date": "2026-12-08",

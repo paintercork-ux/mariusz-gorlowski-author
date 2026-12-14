@@ -1,0 +1,23 @@
+/* QR FINDER editorial article, scoped to its own page. */
+.qra-page .qra-section-title{font-family:var(--serif);font-size:clamp(35px,4.3vw,54px);line-height:1.13;color:#1b292e;margin:9px 0 8px;letter-spacing:-.045em}
+.qra-page .qra-article{padding:clamp(19px,4vw,48px);min-width:0}
+.qra-page .qra-header,.qra-page .qra-copy{max-width:76ch;margin-inline:auto;min-width:0}
+.qra-page .qra-back{display:inline-block;margin-bottom:26px;color:#855c2b;text-decoration:none;font-weight:650;font-size:14px}
+.qra-page .qra-header h1{font-family:var(--serif);font-weight:500;letter-spacing:-.035em;font-size:clamp(29px,4.1vw,48px);line-height:1.16;color:#1b292e;margin:10px 0 14px;overflow-wrap:break-word}
+.qra-page .qra-byline{font-size:14px;color:#6b6d69;margin:0 0 24px}
+.qra-page .qra-figure{max-width:1100px;margin:32px auto;min-width:0}
+.qra-page .qra-hero{margin-top:24px}
+.qra-page .qra-figure a{display:block}
+.qra-page .qra-figure img{display:block;width:100%;height:auto;border-radius:11px;box-shadow:0 5px 24px #15110d18}
+.qra-page .qra-figure figcaption{font-size:12px;line-height:1.5;color:#687275;text-align:center;padding:11px 6px 0}
+.qra-page .qra-copy p{font-size:clamp(16px,1.8vw,18px);line-height:1.8;color:#354348;margin:0 0 17px}
+.qra-page .qra-copy .qra-opening{font-size:clamp(18px,2.1vw,21px);line-height:1.55;color:#28373a}
+.qra-page .qra-section{margin:28px 0 0}
+.qra-page .qra-section h2{font-family:var(--serif);font-weight:500;color:#533f27;letter-spacing:-.02em;font-size:clamp(23px,2.8vw,31px);line-height:1.25;margin:0 0 14px}
+.qra-page .qra-copy blockquote{margin:32px 0;padding:24px 23px;border-inline-start:3px solid #b68b50;background:#f8f4eb;color:#4d3b27;font-family:var(--serif);font-weight:500;font-size:clamp(20px,2.8vw,26px);line-height:1.55}
+.qra-page .qra-copy .qra-launch{font-size:15px;color:#6b5c48}
+.qra-page .qra-copy .qra-signature{margin:24px 0 5px}
+.qra-signature span{display:block;font-size:14px;color:#666}
+.qra-page .qra-copy a{color:#855c2b;overflow-wrap:anywhere}
+.qra-page a:focus-visible{outline:3px solid #ce9e5d;outline-offset:3px}
+@media(max-width:600px){.qra-page .qra-article{padding:19px 15px}.qra-page .qra-figure{margin:24px -4px}.qra-page .qra-section{margin-top:24px}.qra-page .qra-copy p{line-height:1.7}}
