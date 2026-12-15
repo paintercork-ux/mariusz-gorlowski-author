@@ -16,7 +16,7 @@
 .qr-portfolio .qfp-status{margin:19px 0 0}
 .qr-portfolio .qfp-section{margin-top:clamp(30px,5vw,54px);padding-top:clamp(24px,3.8vw,40px);border-top:1px solid var(--qfp-line)}
 .qr-portfolio .qfp-section-intro{max-width:76ch;margin:0 0 23px;color:#425357;font-size:16px;line-height:1.65}
-.qr-portfolio .qfp-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,22px);align-items:stretch}
+.qr-portfolio .qfp-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,22px);align-items:stretch;grid-auto-rows:1fr}
 .qr-portfolio .qfp-card{display:flex;flex-direction:column;border:1px solid #e0d7c8;border-radius:12px;overflow:hidden;background:#fff}
 .qr-portfolio .qfp-product-media{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;width:100%;overflow:hidden;background:#f4f2ee;min-width:0}
 .qr-portfolio .qfp-product-media img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
