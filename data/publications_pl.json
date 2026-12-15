@@ -14,7 +14,9 @@
   "2026-11-13-voice": {
     "title": "Co, jeśli zadzwoni ktoś, kogo już nie ma?",
     "description": "Wyobraź sobie telefon od bliskiej osoby, której już nie ma. Wiesz, że jej głos odtworzyła sztuczna inteligencja. Czy przyniósłby Ci ukojenie, czy utrudnił pogodzenie się ze stratą? Fikcyjna historia rodziny o żałobie, więzi i granicach technologii.",
-    "slug": "co-jesli-zadzwoni-ktos-kogo-juz-nie-ma"
+    "slug": "co-jesli-zadzwoni-ktos-kogo-juz-nie-ma",
+    "card_image_alt": "Na ekranie telefonu pojawia się połączenie od mamy z wykorzystaniem Legacy Voice.",
+    "card_description": "Wyobraź sobie telefon od bliskiej osoby, której już nie ma."
   },
   "2026-11-10-qr-intro": {
     "title": "Przedstawiam QR FINDER",
@@ -23,12 +25,15 @@
   "2026-11-10-say-no": {
     "title": "Dzień, w którym przestaniemy mówić „nie”",
     "description": "Nikt nie odebrał Ci wolności wyboru. Nadal możesz nie zgadzać się z zaleceniami systemu, ale robisz to coraz rzadziej. Kiedy wygoda zaczyna zastępować własny osąd? Esej o odpowiedzialności i prawie do odmowy.",
-    "slug": "dzien-w-ktorym-przestaniemy-mowic-nie"
+    "slug": "dzien-w-ktorym-przestaniemy-mowic-nie",
+    "card_image_alt": "Ekran przeglądu decyzji rekomenduje zatwierdzenie wniosku, a odmowa wymaga uzasadnienia.",
+    "card_description": "Kiedy wygoda zaczyna zastępować własny osąd?"
   },
   "2026-11-19-still-me": {
     "title": "Czy to wciąż ja?",
     "description": "Wystarczyło jedno niewinne pytanie, by popsuć rodzinny obiad.",
-    "slug": "czy-to-wciaz-ja"
+    "slug": "czy-to-wciaz-ja",
+    "card_image_alt": "Ojciec przed laptopem czyta wiadomość od córki i proponowaną przez AI odpowiedź."
   },
   "2026-11-26-love-machine": {
     "title": "Czy można pokochać maszynę?",
@@ -40,7 +45,8 @@
     "title": "Po co się uczyć, skoro można zapytać AI?",
     "description": "Dzisiaj dziecko może w kilka minut dostać gotowe wypracowanie znacznie lepsze od tego, nad którym ja spędzałem cały weekend. Ale czy wraz z nim zdobywa również wiedzę?",
     "slug": "po-co-sie-uczyc-skoro-mozna-zapytac-ai",
-    "image_alt": "Ojciec patrzy, jak syn fotografuje telefonem cenę słuchawek 150 euro i informację o 20-procentowym rabacie w sklepie elektronicznym."
+    "image_alt": "Ojciec patrzy, jak syn fotografuje telefonem cenę słuchawek 150 euro i informację o 20-procentowym rabacie w sklepie elektronicznym.",
+    "card_description": "Jeżeli maszyna będzie potrafiła odpowiedzieć na wszystkie nasze pytania, czy my nadal będziemy potrafili ocenić jej odpowiedzi?"
   },
   "2026-12-10-death-of-curiosity": {
     "title": "Śmierć ciekawości",

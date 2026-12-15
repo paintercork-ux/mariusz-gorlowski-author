@@ -17,6 +17,7 @@ from datetime import date
 from build_essay_newsletter import write_essay_feeds
 from build_newsletter import write_newsletters
 from build_reader_pages import reader_path, write_reading_pages
+from essay_cards import essay_listing
 
 ROOT = Path(__file__).resolve().parent.parent
 posts = json.loads((ROOT / "data/publications.json").read_text(encoding="utf-8"))
@@ -88,6 +89,8 @@ def build(kind, lang):
     chosen = sorted((p for p in posts if p["type"] == kind and
                      (p["featured"] or p.get("status") == "published")),
                     key=lambda p: p["display_order"])
+    if kind == "essay":
+        return essay_listing(chosen, lang, pl, reader_path, date_label)
     rendered = []
     for item in chosen:
         title = pl[item["id"]]["title"] if lang == "pl" else item["title"]

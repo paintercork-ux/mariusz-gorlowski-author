@@ -3,6 +3,7 @@ from html import escape
 import json
 import re
 from sitemap_urls import merge_sitemap
+from essay_cards import home_feature
 
 ORIGIN = "https://mariuszgorlowski.com"
 
@@ -272,18 +273,7 @@ def reader_html(item, lang, translations, render_body, date_label, next_item, qu
 
 
 def latest_card(item, lang, translations, date_label):
-    polish = lang == "pl"
-    meta = translations[item["id"]] if polish else item
-    heading = "NAJNOWSZY ESEJ" if polish else "LATEST ESSAY"
-    published = "Opublikowane" if polish else "Published"
-    read = "Przeczytaj esej" if polish else "Read the essay"
-    return f'''<section class="home-latest container" aria-labelledby="latest-essay-title">
-<div class="home-latest-card"><div><p class="home-latest-eyebrow">{heading}</p>
-<h2 id="latest-essay-title">{escape(meta['title'])}</h2>
-<p class="home-latest-intro">{escape(meta['description'])}</p></div>
-<div class="home-latest-actions"><div class="home-latest-meta"><time datetime="{item['date']}">{date_label(item['date'], lang)}</time><span class="home-latest-status">{published}</span></div>
-<a class="btn btn-dark" href="{reader_path(item, lang, translations)}">{read}</a></div></div>
-</section>'''
+    return home_feature(item, lang, translations, reader_path, date_label)
 
 
 def write_reading_pages(root, posts, translations, render_body, date_label):
