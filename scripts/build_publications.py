@@ -49,7 +49,7 @@ def essay_full_text(item, lang):
     if blocks and blocks[0].strip().removeprefix("# ").casefold() == title.casefold():
         blocks.pop(0)
     output = []
-    for block in blocks:
+    for index, block in enumerate(blocks):
         block = " ".join(block.split())
         if not block:
             continue
@@ -59,6 +59,13 @@ def essay_full_text(item, lang):
         label = block.replace("**", "")
         klass = ("v4-essay-signature" if block == "Mariusz Gorlowski" else
                  "v4-research-label" if label in ("Research reference:", "Reference", "Źródło naukowe:") else "")
+        if item.get("editorial"):
+            if index == 0:
+                klass = "editorial-opening"
+            elif index + 1 < len(blocks) and blocks[index + 1].strip() == "Mariusz Gorlowski":
+                klass = "editorial-closing"
+            elif label in ("References and scientific context", "Źródła i kontekst naukowy"):
+                klass = "v4-research-label"
         attr = f' class="{klass}"' if klass else ""
         doi_link = re.fullmatch(r"\[(https://doi\.org/[^\]]+)\]\(\1\)", block)
         if doi_link:

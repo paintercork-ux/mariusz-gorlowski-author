@@ -51,5 +51,11 @@
   "2026-12-14-qr-vehicle-book": {
     "title": "QR FINDER – cała historia Twojego samochodu w jednym miejscu",
     "description": "Vehicle/Service Book: historia serwisu, płyny, opony, przebieg, koszty, dokumenty i kontrolowane udostępnianie informacji mechanikowi."
+  },
+  "2026-12-15-map-without-a-traveller": {
+    "title": "Mapa bez wędrowca",
+    "description": "Dokąd dojdziemy, gdy w tej podróży nie będzie już potrzebny żaden wędrowiec?",
+    "slug": "mapa-bez-wedrowca",
+    "image_alt": "Starszy profesor prowadzi wykład w niemal pustej auli, a dwoje studentów patrzy na telefon i laptop."
   }
 }

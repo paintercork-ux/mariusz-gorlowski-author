@@ -1,0 +1,159 @@
+A Map Without a Traveller
+
+“Once you make friends with AI, you won’t have to think at all.”
+
+Someone said this to me recently during a conversation about artificial intelligence. He was clearly delighted with what the technology could do for him. There was no concern in his voice, nor any hint of irony.
+
+For some reason, his words stayed with me.
+
+I began to wonder what our lives might look like when more and more of the things that give us a sense of satisfaction can be left to machines.
+
+Imagine a man who has been fascinated by mathematics since childhood.
+
+While his friends were outside playing, he would spend hours trying to solve a problem that had defeated him. His parents didn’t always understand his fascination, but they were proud whenever he brought home another award.
+
+Mathematics eventually became his profession, and proving a particular mathematical conjecture became his life’s greatest challenge.
+
+He devoted decades to it. There were nights when he fell asleep at his desk. Sometimes he went to bed convinced that he had found the answer, only to discover a mistake the following morning that undid months of work.
+
+Despite the passing years, he never stopped believing he would succeed.
+
+Then, one morning over coffee, he read that the conjecture he had believed in for most of his life had been disproved.
+
+By artificial intelligence.
+
+I try to imagine how he would feel at that moment. As a scientist, he might appreciate the significance of the discovery. As a human being, he might struggle to hold back tears. He might feel angry, then ashamed of his own jealousy, knowing how much the discovery meant to science.
+
+I wonder whether I could look him in the eye and tell him that he ought to be pleased. That it doesn’t matter who made the discovery, as long as humanity benefits from it.
+
+I probably couldn’t.
+
+And tomorrow, I could find myself in his position. So could you.
+
+I don’t personally know a mathematician like this. His story is one I have imagined, but it was inspired by real events.
+
+In 1946, the Hungarian mathematician Paul Erdős posed a problem concerning distances between points on a plane. Mathematicians around the world have worked on it for decades.
+
+On 20 May 2026, OpenAI announced that one of its internal models had disproved a long-standing conjecture about the optimality of constructions based on square grids. The proof was checked by a group of external mathematicians. Although Erdős’s original problem remains open, this represents a significant breakthrough in the research surrounding it.
+
+Eighty years of human endeavour.
+
+When I read about achievements like this, I feel both admiration and a certain sadness. If artificial intelligence discovered a cure for an illness affecting someone close to me, I wouldn’t care who had found it.
+
+Yet I cannot stop thinking about that mathematician. About a man who might wake up the following morning and, for the first time in thirty years, have no idea what he wants to do with his day.
+
+What concerns me even more is what might happen to the generations that follow us.
+
+Somewhere in the world today, a teenage boy is sitting at his desk, dreaming of becoming a physicist. Perhaps he wants to understand how the universe began, or discover something that nobody has discovered before. Years of study, sacrifice and hard work lie ahead of him.
+
+Will he still have that dream ten or fifteen years from now?
+
+Imagine him realising, before his career has even begun, that a machine can accomplish in a few hours what might take him much of his working life. I wonder whether he will still find the motivation to devote his youth to a field in which he may never be able to match a machine.
+
+And this isn’t just about mathematics or physics. The same could apply to medicine, biology, literature and even philosophy.
+
+For thousands of years, people have devoted their lives to acquiring knowledge because they believed they could discover something new and leave something worthwhile behind. Their ambitions, their dreams and sometimes their sheer stubbornness have brought us to where we are today.
+
+It pains me to think that we could be the generation that created the most powerful intellectual tool in history and, at the same time, set in motion the gradual abandonment of humanity’s own intellectual ambitions.
+
+I also think about those who have devoted their lives to passing on their knowledge.
+
+Imagine a professor who has been teaching at a university for thirty years. He loves his work. He has always welcomed difficult questions from his students, and nothing gives him greater pleasure than discovering someone who shares his passion for the subject.
+
+One day, during a lecture, a student raises his hand.
+
+“Professor, ChatGPT says what you’re telling us is out of date.”
+
+The professor tries to explain the difference. A few minutes later, another student offers an alternative explanation of the same subject. Someone else holds up a phone displaying the findings of a more recent study.
+
+Some of those answers may be wrong. The professor himself may be mistaken.
+
+But I wonder how he will feel after several years of teaching in this way.
+
+Perhaps one evening he will sit down at his desk, open his notes for the next lecture and, for the first time in thirty years, wonder whether anyone still needs what he has to teach.
+
+It saddens me to think that someone who has spent his entire working life encouraging others to learn might one day lose faith in the purpose of his own work.
+
+In October 2026, an article addressing a similar issue appeared in Academy of Management Learning & Education. Its authors, Jon Billsberry, Albert Munoz and Veronique Ambrosini, discuss the tensions emerging in business schools as students use generative AI to challenge their lecturers during classes.
+
+They point out that even imperfect AI-generated answers can undermine a lecturer’s authority if students find them sufficiently convincing. They propose a different approach to teaching, placing greater emphasis on developing students’ capacity to exercise judgement and act independently.
+
+The article does not measure a decline in teachers’ motivation. How such experiences might affect their professional lives in the longer term is a question I am raising myself.
+
+I wouldn’t want students to stop challenging their teachers. Science has always advanced because people have had the courage to question the knowledge of those who came before them.
+
+What I find difficult to accept, however, is the idea of a twenty-year-old believing he knows more than his professor simply because he has a phone in his hand.
+
+And yet, ten or fifteen years from now, the machine’s answers may genuinely be better than those of most lecturers.
+
+What happens then?
+
+If young people stop seeing a reason to acquire knowledge, and those who have spent their lives acquiring it lose the pleasure of passing it on, what will become of learning as part of human life?
+
+In October 2023, a survey was conducted involving 2,778 artificial intelligence researchers. The findings, published in 2025 in the Journal of Artificial Intelligence Research, indicate that, according to the researchers’ aggregate forecasts, there is a 50 per cent chance that by 2047, assuming uninterrupted scientific progress, machines will be capable of outperforming humans at every task without human assistance.
+
+These are forecasts, of course. Nor do they mean that every human occupation will have been automated by then.
+
+But 2047 is not some distant future. The children starting school today will be young adults by then, trying to find their place in the world.
+
+What would I tell my own child if, one day, they asked me whether it was worth devoting their life to something a machine would always be better at?
+
+I wish I knew how to answer that question.
+
+We still play chess, even though computers have been better players than us for years. We still paint, take part in sport and learn to play musical instruments, knowing that there are people in the world whose abilities we will never match.
+
+Perhaps we don’t need to be the best at something to find joy in doing it.
+
+Something else troubles me, though. For generations, we have lived in a society that judges people by their achievements, their education and the value of their professional skills. I’m not sure whether we will value people in quite the same way when those skills are no longer needed.
+
+It’s easy to tell someone that their worth is not determined by their job. It’s considerably harder to convince someone who has just lost the profession they have taken pride in all their life.
+
+I’m not afraid of a machine being more intelligent than I am. I don’t need to be the smartest person in the room to feel needed.
+
+But I would still like to have a reason to walk into that room.
+
+Mathematics will still matter. So will physics. Science may advance faster than ever before. Artificial intelligence may also open up entirely new possibilities and inspire ambitions we cannot even imagine today.
+
+I sincerely hope it does.
+
+My fear, however, is that when acquiring knowledge no longer gives people a sense of achievement or the prospect of making a meaningful contribution, fewer and fewer of us will want to devote our lives to it.
+
+Nobody needs to forbid us from learning. We only need to stop seeing the point of it.
+
+What if, several decades from now, we find ourselves living in the most technologically advanced civilisation in history, while its inhabitants gradually lose their understanding of the very world they have created?
+
+Could we still call that human progress?
+
+I would like people living in that future to have dreams of their own. I would like them to be able to come home in the evening, look at the people they love and say with pride, “You know what I managed to do today?”
+
+Not because they have accomplished something no machine could do, but simply because they have achieved something that matters to them.
+
+I keep coming back to the words I heard during that conversation.
+
+“Once you make friends with AI, you won’t have to think at all.”
+
+Perhaps the man who said it was right. Perhaps that really is the world we are heading towards.
+
+I just wonder whether, once we get there, we will still be able to explain why we were so eager to arrive.
+
+We once drew maps because we wanted to explore the world. Today, we are building tools that find their own way, and perhaps one day they will choose their own destinations too.
+
+Where will this journey take us when there is no longer any need for a traveller?
+
+Mariusz Gorlowski
+
+---
+
+References and scientific context
+
+1. OpenAI (2026). An OpenAI model has disproved a central conjecture in discrete geometry. 20 May 2026.
+
+https://openai.com/index/model-disproves-discrete-geometry-conjecture/
+
+2. Billsberry, J., Munoz, A., & Ambrosini, V. (2026). “ChatGPT Says You’re Wrong!” How Generative AI Exposes the Fragility of Explanation-Centered Pedagogy. Academy of Management Learning & Education. Published online 14 October 2026.
+
+https://doi.org/10.5465/amle.2025.0284
+
+3. Grace, K., Sandkühler, J. F., Stewart, H., Weinstein-Raun, B., Thomas, S., Stein-Perlman, Z., Salvatier, J., Brauner, J., & Korzekwa, R. C. (2025). Thousands of AI Authors on the Future of AI. Journal of Artificial Intelligence Research, 84, Article 9.
+
+https://doi.org/10.1613/JAIR.1.19087

@@ -181,6 +181,9 @@ def reader_html(item, lang, translations, render_body, date_label, next_item, qu
     image_path = item.get("image") if item["type"] == "essay" else None
     og_image = ORIGIN + (image_path or "/assets/cover.webp")
     reader_css_version = "20261126-essay-illustration-1" if image_path else reader_version
+    editorial = item.get("editorial", False) and item["type"] == "essay"
+    editorial_class = " reader-editorial" if editorial else ""
+    editorial_css = '<link rel="stylesheet" href="/essay-editorial.css?v=20261215">\n' if editorial else ""
     illustration = ""
     if image_path:
         alt = escape(meta["image_alt"], quote=True)
@@ -189,6 +192,11 @@ def reader_html(item, lang, translations, render_body, date_label, next_item, qu
             f'width="{int(item["image_width"])}" height="{int(item["image_height"])}" '
             f'alt="{alt}" decoding="async"></figure>\n'
         )
+    if editorial and illustration:
+        full_size = "Otwórz ilustrację w pełnym rozmiarze" if polish else "Open the illustration at full size"
+        caption = "Ilustracja wygenerowana przy użyciu AI." if polish else "Illustration generated with AI."
+        illustration = illustration.replace("<img ", f'<a href="{escape(image_path, quote=True)}" aria-label="{full_size}"><img ', 1)
+        illustration = illustration.replace('decoding="async"></figure>', f'decoding="async" fetchpriority="high"></a><figcaption>{caption}</figcaption></figure>', 1)
     bookmark, bookmark_controls = reader_bookmark_ui(lang)
     if article or story:
         if item["type"] == "atlas":
@@ -236,11 +244,11 @@ def reader_html(item, lang, translations, render_body, date_label, next_item, qu
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="stylesheet" href="/reader.css?v={reader_css_version}">
-<script src="/reader.js?v={reader_version}" defer></script>
+{editorial_css}<script src="/reader.js?v={reader_version}" defer></script>
 {quote_script}
 {newsletter_head}<script type="application/ld+json">{structured}</script>
 <script defer src="/author-statistics/collect.js?v=1"></script>
-</head><body class="essay-reader">
+</head><body class="essay-reader{editorial_class}">
 <a class="reader-skip" href="#essay">{skip}</a>
 <header class="reader-topbar"><div class="reader-topbar-inner">
 <a class="reader-brand" href="{home}"><span class="reader-monogram" aria-hidden="true">MG</span><span>Mariusz Gorlowski</span></a>
