@@ -1,0 +1,45 @@
+Dziś chciałbym przedstawić projekt, nad którym pracuję od niemal roku.
+
+Nazywa się QR FINDER.
+
+QR FINDER łączy stronę internetową, aplikację mobilną oraz fizyczne produkty — metalowe zawieszki i naklejki, z których każda ma własny, unikalny kod QR.
+
+Pomysł zaczął się od prostego pytania:
+
+Jak umożliwić osobie, która znajdzie zgubę, szybki i łatwy kontakt z jej właścicielem?
+
+Wyobraź sobie, że Twój pies ucieka podczas spaceru.
+
+Ktoś go odnajduje i zauważa zawieszkę QR FINDER przypiętą do obroży. Skanuje kod telefonem, widzi informacje, które zdecydowałeś się udostępnić, i może szybko nawiązać kontakt.
+
+To Ty decydujesz, jakie informacje widzi znalazca. Chodzi o umożliwienie kontaktu bez konieczności umieszczania osobistych danych kontaktowych bezpośrednio na zawieszce.
+
+QR FINDER nie ogranicza się do zwierząt. Zawieszki można również wykorzystywać do kluczy, bagażu, rowerów i wielu innych rzeczy, których nie chcielibyśmy stracić.
+
+Jednak od samego początku chciałem stworzyć coś więcej.
+
+Nie chciałem tworzyć kolejnego gadżetu z kodem QR. Chciałem stworzyć produkt premium.
+
+Coś praktycznego, starannie zaprojektowanego i wykonanego z dbałością o szczegóły.
+
+Dlatego szczególną uwagę poświęciłem materiałom, wyglądowi i wykończeniu produktów, a także ich opakowaniom i doświadczeniu korzystania z całego systemu.
+
+W zależności od projektu metalowe zawieszki wykorzystują takie materiały jak miedź, mosiądz, stal i aluminium — łącząc codzienną użyteczność z atrakcyjnym wzornictwem i starannym wykonaniem.
+
+Za QR FINDER stoją miesiące projektowania, rozwijania platformy cyfrowej, przygotowywania fizycznych produktów i testowania wszystkiego w praktyce.
+
+To, co zaczęło się jako prosty sposób na pomoc ludziom w odzyskiwaniu zgub, stopniowo rozwinęło się w coś znacznie większego.
+
+Projekt znajduje się obecnie na końcowym etapie rozwoju i testów, przed jego publiczną premierą.
+
+Oto pierwsze spojrzenie na QR FINDER: strona główna, Finder View widoczny po zeskanowaniu zawieszki oraz wybrane projekty metalowych zawieszek i naklejek.
+
+System oferuje znacznie więcej, ale wolę przedstawiać go krok po kroku.
+
+Jeżeli QR FINDER Cię interesuje, zapraszam do obserwowania tej strony w miarę zbliżania się projektu do premiery.
+
+Chętnie poznam również Twoje zdanie.
+
+Czy zdarzyło Ci się zgubić coś ważnego lub znaleźć przedmiot, nie mając możliwości odnalezienia jego właściciela?
+
+Mariusz Gorlowski
