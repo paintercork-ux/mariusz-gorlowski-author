@@ -17,11 +17,16 @@ try {
       const select=kind==='system'?'.qfp-product-media':'.qfp-article-entry .qfp-article-image';
       const cards=[...document.querySelectorAll(select)].map(e=>{const r=e.getBoundingClientRect();return {w:r.width,h:r.height}});
       const missing=[...document.querySelectorAll('main img')].filter(e=>!e.complete||!e.naturalWidth).map(e=>e.getAttribute('src'));
-      return {viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,cards,missing};
+      const centeredBooks=kind!=='system'||[...document.querySelectorAll('.qfp-book-types>span')].every(e=>{const style=getComputedStyle(e);const r=e.getBoundingClientRect();const range=document.createRange();range.selectNodeContents(e);const t=range.getBoundingClientRect();return style.textAlign==='center'&&Math.abs((t.top+t.bottom-r.top-r.bottom)/2)<=2&&t.left>=r.left-1&&t.right<=r.right+1;});
+      const fiveTagImages=kind!=='system'||document.querySelectorAll('.qfp-hero-tags img').length===2;
+      const fullTagThumbs=kind!=='articles'||[...document.querySelectorAll('.qfp-article-entry img[src="/assets/tags.webp"],.qfp-article-entry img[src="/assets/qr-finder/editorial/tags-pair.webp"]')].every(img=>getComputedStyle(img).objectFit==='contain');
+      const plantThumbnail=kind!=='articles'||!!document.querySelector('.qfp-article-entry img[src="/assets/qr-finder/editorial/stickers-plant.webp"]');
+      return {viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,cards,missing,centeredBooks,fiveTagImages,fullTagThumbs,plantThumbnail};
     },{kind});
     assert.equal(info.cards.length,4);
     assert.ok(info.scrollWidth<=width+1,JSON.stringify(info));
     assert.deepEqual(info.missing,[]);
+    assert.ok(info.centeredBooks&&info.fiveTagImages&&info.fullTagThumbs&&info.plantThumbnail,JSON.stringify(info));
     assert.ok(info.cards.every(c=>Math.abs(c.w-info.cards[0].w)<=1&&Math.abs(c.h-info.cards[0].h)<=1),JSON.stringify(info));
     metrics.push({name,lang,kind,...info});
     if(name==='phone'||name==='desktop'){

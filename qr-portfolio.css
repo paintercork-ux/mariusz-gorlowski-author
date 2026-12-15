@@ -33,7 +33,7 @@
 .qr-portfolio .qfp-book-cover{max-width:240px;margin:0 auto}
 .qr-portfolio .qfp-book-cover img{border-radius:8px;box-shadow:0 5px 25px #15110d18}
 .qr-portfolio .qfp-book-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 20px}
-.qr-portfolio .qfp-book-types span{border:1px solid #e3d8c7;border-radius:7px;padding:8px;text-align:center;color:#6b4d2d;font-size:13px;font-weight:650;overflow-wrap:anywhere;background:var(--qfp-paper)}
+.qr-portfolio .qfp-book-types>span{display:grid;place-items:center;min-height:44px;border:1px solid #e3d8c7;border-radius:7px;padding:8px;text-align:center;color:#6b4d2d;font-size:13px;font-weight:650;overflow-wrap:break-word;background:var(--qfp-paper)}
 .qr-portfolio .qfp-book-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:24px}
 .qr-portfolio .qfp-book-gallery figure{min-width:0}
 .qr-portfolio .qfp-book-gallery img{aspect-ratio:4/3;object-fit:cover}
@@ -77,8 +77,16 @@
  .qr-portfolio .qfp-step{padding:16px}
  .qr-portfolio .qfp-book-cover{max-width:160px}
  .qr-portfolio .qfp-story figure{max-width:240px}
- .qr-portfolio .qfp-book-types span{padding:7px 4px;font-size:12px}
+ .qr-portfolio .qfp-book-types>span{padding:7px 4px;font-size:12px}
  .qr-editorial .qfp-article-entry{grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:13px;padding:17px 0 15px}
  .qr-editorial .qfp-article-entry h3{font-size:19px}
  .qr-editorial .qfp-article-entry p{font-size:13px}
 }
+
+/* Full tag designs in archive thumbnails; original product images in the five-tag hero. */
+.qr-editorial .qfp-article-entry .qfp-article-image img[src="/assets/tags.webp"],
+.qr-editorial .qfp-article-entry .qfp-article-image img[src="/assets/qr-finder/editorial/tags-pair.webp"]{object-fit:contain;background:#fff}
+.qr-portfolio .qfp-hero-tags{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,1fr);align-items:stretch;overflow:hidden;border-radius:9px;background:#fff}
+.qr-portfolio .qfp-hero-tags>img{width:100%;height:auto;border-radius:0}
+.qr-portfolio .qfp-silicone-tag{position:relative;overflow:hidden;min-width:0;background:#fff}
+.qr-portfolio .qfp-silicone-tag img{position:absolute;width:314%;max-width:none;height:auto;left:-166.5%;top:5.5%;border-radius:0;filter:brightness(1.28) contrast(1.05)}
