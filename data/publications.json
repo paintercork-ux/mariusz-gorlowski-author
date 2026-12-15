@@ -58,7 +58,8 @@
     "image": "/assets/essay-why-learn-ai.webp",
     "image_alt": "A father watches his son photograph a €150 headphone price with a 20 per cent discount in an electronics shop.",
     "image_width": 1400,
-    "image_height": 788
+    "image_height": 788,
+    "card_description": "If a machine becomes capable of answering all our questions, will we still be able to judge its answers?"
   },
   {
     "id": "2026-11-30-qr-stickers",
@@ -131,7 +132,11 @@
     "status": "published",
     "featured": false,
     "display_order": 5,
-    "slug": "am-i-still-me"
+    "slug": "am-i-still-me",
+    "card_image": "/assets/essay-still-me.jpg",
+    "card_image_width": 1536,
+    "card_image_height": 855,
+    "card_image_alt": "A father at a laptop reads a message from his daughter and an AI-suggested reply."
   },
   {
     "id": "2026-11-16-qr-tags",
@@ -168,7 +173,12 @@
     "featured": false,
     "display_order": 6,
     "status": "published",
-    "slug": "what-if-someone-whos-gone-called-you"
+    "slug": "what-if-someone-whos-gone-called-you",
+    "card_image": "/assets/essay-legacy-voice.jpg",
+    "card_image_width": 1536,
+    "card_image_height": 988,
+    "card_image_alt": "A phone displays an incoming call from Mum using Legacy Voice audio.",
+    "card_description": "Imagine a call from someone you loved who is no longer here."
   },
   {
     "id": "2026-11-10-qr-intro",
@@ -201,6 +211,11 @@
     "featured": false,
     "display_order": 7,
     "status": "published",
-    "slug": "the-day-we-stop-saying-no"
+    "slug": "the-day-we-stop-saying-no",
+    "card_image": "/assets/essay-say-no.jpg",
+    "card_image_width": 1520,
+    "card_image_height": 1536,
+    "card_image_alt": "A decision review screen recommends approving a request and makes declining less convenient.",
+    "card_description": "When does convenience begin to replace our own judgement?"
   }
 ]

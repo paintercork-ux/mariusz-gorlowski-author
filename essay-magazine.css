@@ -1,0 +1,51 @@
+/* Editorial essay previews. Scoped to the home feature and essay listing only. */
+.essay-magazine{--mag-ink:#1b292e;--mag-gold:#946b39;--mag-line:#e1d6c3;min-width:0;width:100%}
+.essay-magazine .magazine-feature{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);align-items:center;gap:clamp(20px,3.8vw,40px);padding:clamp(18px,2.4vw,27px);border:1px solid #d9c5a4;border-radius:14px;background:#fbfaf7;box-shadow:0 6px 24px #15110d08;min-width:0}
+.essay-magazine .magazine-image{display:block;min-width:0;align-self:start;border-radius:9px;overflow:hidden;text-decoration:none}
+.essay-magazine .magazine-image img{display:block;width:100%;height:auto;object-fit:contain;object-position:center;border-radius:9px}
+.essay-magazine .magazine-feature .magazine-image{align-self:center;box-shadow:0 4px 18px #15110d17}
+.essay-magazine .magazine-feature-copy,.essay-magazine .magazine-entry-copy{min-width:0}
+.essay-magazine .magazine-kicker{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px;color:#786b58;font-size:12px;line-height:1.45;margin:0 0 15px}
+.essay-magazine .magazine-kicker span{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#855c2b}
+.essay-magazine .magazine-kicker time{white-space:nowrap}
+.essay-magazine .magazine-feature h2,.essay-magazine .magazine-feature h3{font-family:var(--serif);font-size:clamp(29px,3.3vw,43px);line-height:1.13;font-weight:400;letter-spacing:-.032em;color:var(--mag-ink);margin:0 0 15px;overflow-wrap:break-word}
+.essay-magazine .magazine-feature p.magazine-lead{font-size:clamp(16px,1.65vw,19px);line-height:1.6;color:#4e5e62;margin:0 0 22px;max-width:38ch}
+.essay-magazine .magazine-actions{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap}
+.essay-magazine .magazine-actions .v4-read-essay{min-height:44px;font-size:14px;gap:10px;padding:11px 17px}
+.essay-magazine .magazine-all,.essay-magazine .magazine-read{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:#805a2e;font-size:14px;font-weight:750;text-decoration:none;text-underline-offset:4px}
+.essay-magazine :is(.magazine-all,.magazine-read,.magazine-entry h3 a,.magazine-social a):hover{text-decoration:underline}
+.essay-magazine a:focus-visible{outline:3px solid #ce9e5d;outline-offset:3px}
+.essay-magazine .magazine-archive{margin-top:32px}
+.essay-magazine .magazine-archive>h3{font-family:var(--serif);font-size:clamp(24px,2.6vw,30px);line-height:1.25;font-weight:400;letter-spacing:-.025em;color:var(--mag-ink);margin:0 0 6px;padding:0 0 15px;border-bottom:1px solid #c9ab7f}
+.essay-magazine .magazine-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;row-gap:0}
+.essay-magazine .magazine-entry{display:grid;grid-template-columns:minmax(0,.70fr) minmax(0,1fr);gap:17px;padding:22px 0 18px;border-bottom:1px solid var(--mag-line);min-width:0;align-items:start}
+.essay-magazine .magazine-entry.magazine-no-image{grid-template-columns:minmax(0,1fr)}
+.essay-magazine .magazine-entry .magazine-image{display:flex;align-items:center;justify-content:center;min-height:0;background:#f4f1eb;border-radius:8px}
+.essay-magazine .magazine-entry .magazine-image img{max-height:184px;width:100%;height:auto;object-fit:contain}
+.essay-magazine .magazine-date{color:#786b58;font-size:11.5px;line-height:1.45;margin:0 0 7px;font-weight:550}
+.essay-magazine .magazine-entry h3{font-family:var(--serif);font-size:clamp(20px,2.05vw,24px);font-weight:500;line-height:1.23;color:var(--mag-ink);margin:0 0 8px;overflow-wrap:break-word}
+.essay-magazine .magazine-entry h3 a{color:inherit;text-decoration:none}
+.essay-magazine .magazine-entry p{font-size:14px;color:#5e6a6d;line-height:1.55;margin:0 0 4px;overflow-wrap:break-word}
+.essay-magazine .magazine-entry .magazine-read{font-size:13px;min-height:40px}
+.essay-magazine .magazine-social{display:flex;flex-wrap:wrap;gap:4px 12px}
+.essay-magazine .magazine-social a{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#756858;min-height:28px;text-decoration:none}
+.essay-magazine .magazine-home-feature{padding:clamp(16px,2vw,24px);grid-template-columns:minmax(0,.84fr) minmax(0,1fr);gap:clamp(20px,3vw,34px);background:#fff}
+.essay-magazine .magazine-home-feature h2{font-size:clamp(28px,3.25vw,39px)}
+@media(max-width:820px){.essay-magazine .magazine-grid{grid-template-columns:minmax(0,1fr)}.essay-magazine .magazine-entry{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:18px}.essay-magazine .magazine-entry .magazine-image img{max-height:200px}}
+@media(max-width:600px){
+ .essay-magazine .magazine-feature,.essay-magazine .magazine-home-feature{grid-template-columns:minmax(0,1fr);padding:13px;gap:18px;border-radius:11px}
+ .essay-magazine .magazine-feature-copy{padding:0 3px 4px}
+ .essay-magazine .magazine-kicker{font-size:11px;gap:6px 10px;margin-bottom:10px}
+ .essay-magazine .magazine-feature h2,.essay-magazine .magazine-feature h3{font-size:29px;margin-bottom:10px}
+ .essay-magazine .magazine-feature p.magazine-lead{font-size:16px;line-height:1.6;margin-bottom:16px}
+ .essay-magazine .magazine-actions{gap:4px 16px}
+ .essay-magazine .magazine-actions .v4-read-essay{min-height:44px;font-size:14px}
+ .essay-magazine .magazine-archive{margin-top:26px}
+ .essay-magazine .magazine-entry{grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:13px;padding:17px 0 15px}
+ .essay-magazine .magazine-entry h3{font-size:19px;line-height:1.2;margin-bottom:7px}
+ .essay-magazine .magazine-entry p{font-size:13px;line-height:1.55}
+ .essay-magazine .magazine-entry .magazine-image img{max-height:150px}
+ .essay-magazine .magazine-date{font-size:11px}
+ .essay-magazine .magazine-social a{min-height:34px}
+}
+@media(max-width:350px){.essay-magazine .magazine-entry{grid-template-columns:minmax(0,.66fr) minmax(0,1fr);gap:10px}.essay-magazine .magazine-feature h2,.essay-magazine .magazine-feature h3{font-size:26px}.essay-magazine .magazine-entry h3{font-size:18px}}
