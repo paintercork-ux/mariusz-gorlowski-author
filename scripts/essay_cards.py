@@ -52,7 +52,7 @@ def _archive(item, lang, translations, reader_path, date_label):
     read = "Przeczytaj esej" if pl else "Read the essay"
     social = "Oryginalny wpis na" if pl else "Original post on"
     image = _image(item, meta, href)
-    links = "".join(f'<a href="{escape(l["url"], quote=True)}" target="_blank" rel="noopener noreferrer">{social} {escape(l["label"])} <span aria-hidden="true">↗</span></a>' for l in item["links"])
+    links = "".join(f'<a href="{escape(l["url"], quote=True)}" target="_blank" rel="noopener noreferrer">{social} {escape(l["label"])} <span aria-hidden="true">↗</span></a>' for l in item["links"] if l["label"].strip().casefold() != "facebook")
     return (f'<article class="magazine-entry{ " magazine-no-image" if not image else ""}">{image}'
             f'<div class="magazine-entry-copy"><div class="magazine-date">{_date(item, lang, date_label)}</div>'
             f'<h3><a href="{href}">{escape(meta["title"])}</a></h3>'
