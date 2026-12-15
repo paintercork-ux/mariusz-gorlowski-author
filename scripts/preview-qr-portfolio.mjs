@@ -28,6 +28,23 @@ try {
     assert.deepEqual(info.missing,[]);
     assert.ok(info.centeredBooks&&info.fiveTagImages&&info.fullTagThumbs&&info.plantThumbnail,JSON.stringify(info));
     assert.ok(info.cards.every(c=>Math.abs(c.w-info.cards[0].w)<=1&&Math.abs(c.h-info.cards[0].h)<=1),JSON.stringify(info));
+    if(kind==='system'){
+      const player=page.locator('video.qfp-film-player');
+      assert.equal(await player.count(),1);
+      const bounds=await player.boundingBox();
+      assert.ok(bounds&&bounds.width>0&&bounds.height>0&&bounds.x>=0&&bounds.x+bounds.width<=width+1,JSON.stringify(bounds));
+      assert.equal(await player.getAttribute('autoplay'),null);
+      assert.equal(await player.getAttribute('controls'),'');
+      assert.equal(await player.locator('source').getAttribute('src'),'/assets/qr-finder/editorial/presentation-v5-'+lang+'.mp4');
+      if(name==='phone'||name==='desktop'){
+        await player.scrollIntoViewIfNeeded();
+        await player.evaluate(async v=>{v.muted=true;await v.play()});
+        await page.waitForFunction(()=>{const v=document.querySelector('video.qfp-film-player');return v.readyState>=2&&v.currentTime>0.15},undefined,{timeout:20000});
+        const playback=await player.evaluate(v=>{const result={duration:v.duration,width:v.videoWidth,height:v.videoHeight,currentTime:v.currentTime};v.pause();v.currentTime=0;v.muted=false;return result});
+        assert.ok(Number.isFinite(playback.duration)&&playback.duration>0&&playback.width>0&&playback.height>0&&playback.currentTime>0,JSON.stringify(playback));
+        info.playback=playback;
+      }
+    }
     metrics.push({name,lang,kind,...info});
     if(name==='phone'||name==='desktop'){
       await page.screenshot({path:'qr-preview/'+lang+'-'+kind+'-'+name+'.png',fullPage:true,animations:'disabled'});

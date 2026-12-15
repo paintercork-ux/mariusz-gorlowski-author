@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('Bilingual QR FINDER portfolio preserves copper, product types, Books, privacy and article links',()=>{
  const css=read('qr-portfolio.css');
@@ -22,7 +23,11 @@ test('Bilingual QR FINDER portfolio preserves copper, product types, Books, priv
   assert.match(page,/Vehicle\/&#8203;Service Book/);
   assert.match(page,/Vehicle\/Service Book/);
   assert.match(page,/GPS/);
-  assert.match(page,/data-preview-pending="film"/);
+  assert.doesNotMatch(page,/data-preview-pending="film"/);
+  const lang=prefix?'pl':'en';
+  assert.match(page,/<video class="qfp-film-player" controls playsinline preload="metadata"/);
+  assert.ok(page.includes('src="/assets/qr-finder/editorial/presentation-v5-'+lang+'.mp4" type="video/mp4"'));
+  assert.doesNotMatch(page,/<video[^>]*\bautoplay\b/);
   const archive=read(prefix+'qr-finder/articles/index.html');
   assert.equal((archive.match(/class="qfp-article-feature"/g)||[]).length,1);
   assert.equal((archive.match(/class="qfp-article-entry"/g)||[]).length,4);
@@ -40,4 +45,15 @@ test('Bilingual QR FINDER portfolio preserves copper, product types, Books, priv
   for(const url of [...page.matchAll(/src="(\/assets\/qr-finder\/editorial\/[^"]+)"/g)].map(m=>m[1]))
     assert.ok(existsSync(new URL('..'+url,import.meta.url)),url);
  }
+});
+
+test('The two presentation videos are the byte-identical approved V5 films',()=>{
+ const expected={pl:[26433058,'1779face6ae9bc1da741f60314963b897ecfd44619b0b33655f698fe34d31934'],en:[26410411,'a9c189e5a051f79496a22d300a33f14ff5ba92dca764962603f2d4a9771b3e94']};
+ for(const [lang,[size,hash]] of Object.entries(expected)){
+  const data=readFileSync(new URL('../assets/qr-finder/editorial/presentation-v5-'+lang+'.mp4',import.meta.url));
+  assert.equal(data.length,size);
+  assert.equal(createHash('sha256').update(data).digest('hex'),hash);
+ }
+ assert.ok(!existsSync(new URL('../.qr-film-transfer',import.meta.url)));
+ assert.ok(!existsSync(new URL('../.github/workflows/assemble-qr-films.yml',import.meta.url)));
 });

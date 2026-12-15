@@ -40,6 +40,7 @@
 .qr-portfolio .qfp-book-gallery figcaption{text-align:center}
 .qr-portfolio .qfp-film{background:var(--qfp-paper);border:1px solid var(--qfp-line);border-radius:11px;padding:22px}
 .qr-portfolio .qfp-film p{margin:0}
+.qr-portfolio .qfp-film-player{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;margin-top:16px;background:#111;border-radius:8px}
 .qr-portfolio .qfp-story{display:grid;grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);align-items:start;gap:clamp(20px,4vw,40px)}
 .qr-portfolio .qfp-story figure{max-width:360px}
 .qr-portfolio .qfp-links{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin-top:20px}
