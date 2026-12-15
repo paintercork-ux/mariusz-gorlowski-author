@@ -32,3 +32,14 @@ test('both language archives use the same illustrations and refreshed stylesheet
   });
   assert.deepEqual(archives[0], archives[1]);
 });
+
+test('essay archive no longer displays original Facebook post links in either language', () => {
+  for (const path of ['writing/essays/index.html', 'pl/writing/essays/index.html']) {
+    const archive = read(path).split('<div class="magazine-grid">')[1].split('</section>')[0];
+    assert.doesNotMatch(archive, /facebook\.com|Original post on Facebook|Oryginalny wpis na Facebook/i);
+    assert.ok((archive.match(/class="magazine-read"/g) || []).length >= 6);
+  }
+  const essays = JSON.parse(read('data/publications.json')).filter(item => item.type === 'essay');
+  assert.ok(essays.some(item => item.links.some(link => link.label === 'Facebook')), 'original source metadata is retained');
+  assert.ok(read('scripts/essay_cards.py').includes('l["label"].strip().casefold() != "facebook"'));
+});
