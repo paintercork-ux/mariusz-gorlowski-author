@@ -26,7 +26,9 @@
     "featured": false,
     "display_order": 0,
     "status": "published",
-    "article_slug": "vehicle-service-book"
+    "article_slug": "vehicle-service-book",
+    "article_image": "/assets/qr-finder/articles/vehicle-workshop.png",
+    "article_image_alt": "Mechanic using a tablet beside a car in a workshop."
   },
   {
     "id": "2026-12-10-death-of-curiosity",
@@ -79,7 +81,10 @@
     ],
     "featured": true,
     "display_order": 1,
-    "status": "published"
+    "status": "published",
+    "article_slug": "information-stickers",
+    "article_image": "/assets/qr-finder/editorial/stickers-plant.webp",
+    "article_image_alt": "A QR FINDER information sticker on a plant pot."
   },
   {
     "id": "2026-11-26-love-machine",
@@ -120,7 +125,10 @@
     ],
     "featured": true,
     "display_order": 2,
-    "status": "published"
+    "status": "published",
+    "article_slug": "pet-book",
+    "article_image": "/assets/qr-finder/editorial/books-vet.webp",
+    "article_image_alt": "Illustration of pet care and QR FINDER Books."
   },
   {
     "id": "2026-11-19-still-me",
@@ -156,7 +164,10 @@
     ],
     "featured": true,
     "display_order": 3,
-    "status": "published"
+    "status": "published",
+    "article_slug": "metal-tags",
+    "article_image": "/assets/qr-finder/editorial/tags-pair.webp",
+    "article_image_alt": "Copper and brass QR FINDER metal tag designs."
   },
   {
     "id": "2026-11-13-voice",
@@ -194,7 +205,10 @@
     ],
     "featured": false,
     "display_order": 4,
-    "status": "published"
+    "status": "published",
+    "article_slug": "introducing-qr-finder",
+    "article_image": "/assets/tags.webp",
+    "article_image_alt": "Four QR FINDER metal tag design finishes."
   },
   {
     "id": "2026-11-10-say-no",

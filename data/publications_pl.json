@@ -1,15 +1,18 @@
 {
   "2026-11-30-qr-stickers": {
     "title": "QR FINDER — Połączenie świata fizycznego z informacją cyfrową",
-    "description": "Naklejki informacyjne QR FINDER, publiczne i prywatne karty cyfrowe, podręczne narzędzia oraz nowe możliwości komunikacji dla przedsiębiorców."
+    "description": "Naklejki informacyjne QR FINDER, publiczne i prywatne karty cyfrowe, podręczne narzędzia oraz nowe możliwości komunikacji dla przedsiębiorców.",
+    "article_image_alt": "Naklejka informacyjna QR FINDER na doniczce z rośliną."
   },
   "2026-11-24-qr-pet-book": {
     "title": "QR FINDER Pet Book — Dokumentacja Twojego zwierzęcia, gotowa do udostępnienia",
-    "description": "Cyfrowa dokumentacja zdrowia, żywienia, wagi i opieki nad zwierzęciem, z możliwością kontrolowanego udostępniania informacji weterynarzowi, rodzinie lub opiekunowi."
+    "description": "Cyfrowa dokumentacja zdrowia, żywienia, wagi i opieki nad zwierzęciem, z możliwością kontrolowanego udostępniania informacji weterynarzowi, rodzinie lub opiekunowi.",
+    "article_image_alt": "Ilustracja opieki nad zwierzęciem i QR FINDER Books."
   },
   "2026-11-16-qr-tags": {
     "title": "Wszystko zaczęło się od zawieszek QR FINDER",
-    "description": "Jak z pierwszych starannie zaprojektowanych metalowych zawieszek powstał większy system. Na przykładzie bezpłatnego profilu zwierzęcia wyjaśniam, dlaczego tak ważne są aktualizacja danych, kontrola udostępnianych informacji i prosty sposób kontaktu ze znalazcą."
+    "description": "Jak z pierwszych starannie zaprojektowanych metalowych zawieszek powstał większy system. Na przykładzie bezpłatnego profilu zwierzęcia wyjaśniam, dlaczego tak ważne są aktualizacja danych, kontrola udostępnianych informacji i prosty sposób kontaktu ze znalazcą.",
+    "article_image_alt": "Projekty miedzianej i mosiężnej zawieszki QR FINDER."
   },
   "2026-11-13-voice": {
     "title": "Co, jeśli zadzwoni ktoś, kogo już nie ma?",
@@ -20,7 +23,8 @@
   },
   "2026-11-10-qr-intro": {
     "title": "Przedstawiam QR FINDER",
-    "description": "Pierwszy publiczny artykuł przedstawiający QR FINDER — pomysł, materiały, produkty oraz praktyczny problem, który stał się początkiem projektu."
+    "description": "Pierwszy publiczny artykuł przedstawiający QR FINDER — pomysł, materiały, produkty oraz praktyczny problem, który stał się początkiem projektu.",
+    "article_image_alt": "Cztery warianty wykończenia zawieszek QR FINDER."
   },
   "2026-11-10-say-no": {
     "title": "Dzień, w którym przestaniemy mówić „nie”",
@@ -56,7 +60,8 @@
   },
   "2026-12-14-qr-vehicle-book": {
     "title": "QR FINDER – cała historia Twojego samochodu w jednym miejscu",
-    "description": "Vehicle/Service Book: historia serwisu, płyny, opony, przebieg, koszty, dokumenty i kontrolowane udostępnianie informacji mechanikowi."
+    "description": "Vehicle/Service Book: historia serwisu, płyny, opony, przebieg, koszty, dokumenty i kontrolowane udostępnianie informacji mechanikowi.",
+    "article_image_alt": "Mechanik z tabletem obok samochodu w warsztacie."
   },
   "2026-12-15-map-without-a-traveller": {
     "title": "Mapa bez wędrowca",

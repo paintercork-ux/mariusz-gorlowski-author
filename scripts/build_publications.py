@@ -18,6 +18,7 @@ from build_essay_newsletter import write_essay_feeds
 from build_newsletter import write_newsletters
 from build_reader_pages import reader_path, write_reading_pages
 from essay_cards import essay_listing
+from qr_article_cards import qr_listing
 
 ROOT = Path(__file__).resolve().parent.parent
 posts = json.loads((ROOT / "data/publications.json").read_text(encoding="utf-8"))
@@ -91,55 +92,7 @@ def build(kind, lang):
                     key=lambda p: p["display_order"])
     if kind == "essay":
         return essay_listing(chosen, lang, pl, reader_path, date_label)
-    rendered = []
-    for item in chosen:
-        title = pl[item["id"]]["title"] if lang == "pl" else item["title"]
-        desc = pl[item["id"]]["description"] if lang == "pl" else item["description"]
-        links = "".join(
-            f'<a href="{escape(link["url"], quote=True)}" target="_blank" rel="noopener noreferrer">'
-            f'{("Oryginalny wpis" if kind == "essay" else "Przeczytaj") if lang == "pl" else ("Original post" if kind == "essay" else "Read")} '
-            f'{"na" if lang == "pl" else "on"} {escape(link["label"])} '
-            '<span aria-hidden="true">↗</span></a>'
-            for link in item["links"]
-        )
-        if kind == "essay":
-            read_label = "Przeczytaj cały esej" if lang == "pl" else "Read the full essay"
-            reading_link = (
-                f'<a class="v4-read-essay" id="full-{escape(item["id"])}" '
-                f'href="{reader_path(item, lang, pl)}">{read_label}</a>'
-            )
-        elif item.get("article_slug"):
-            slug = item["article_slug"]
-            assert re.fullmatch(r"[a-z0-9-]+", slug)
-            prefix = "/pl" if lang == "pl" else ""
-            read_label = "Przeczytaj cały artykuł" if lang == "pl" else "Read the full article"
-            reading_link = (
-                f'<div class="v4-article-links"><a class="v4-qr-read" href="{prefix}/qr-finder/articles/{slug}/">'
-                f'{read_label} <span aria-hidden="true">→</span></a></div>'
-            )
-        else:
-            reading_link = ""
-        label = ("Esej autorski" if lang == "pl" else "Independent essay") if kind == "essay" else "QR FINDER"
-        meta = f'<time datetime="{item["date"]}">{date_label(item["date"], lang)}</time> · {label}'
-        if kind == "essay" and item.get("status") == "published":
-            published = "Opublikowane" if lang == "pl" else "Published"
-            meta = (
-                f'<span>{meta}</span><span class="v4-essay-status">'
-                f'<span class="v4-status-dot" aria-hidden="true"></span>{published}</span>'
-            )
-            meta_class = "v4-article-meta v4-essay-meta"
-        else:
-            meta_class = "v4-article-meta"
-        links_html = f'<div class="v4-article-links">{links}</div>' if links else ""
-        rendered.append(
-            '<article class="v4-article">'
-            f'<div class="{meta_class}">{meta}</div>'
-            f'<h3>{escape(title)}</h3>'
-            f'<p class="v4-article-lead">{escape(desc)}</p>'
-            f'{reading_link}{links_html}</article>'
-        )
-    divider = '\n<hr class="v4-gold-rule v4-essay-divider" aria-hidden="true"/>\n' if kind == "essay" else "\n"
-    return divider.join(rendered)
+    return qr_listing(chosen, lang, pl, date_label)
 
 for lang, root in (("en", ""), ("pl", "pl/")):
     for marker, kind, relpath in (
