@@ -1,0 +1,22 @@
+/* Reading layout and links for the bilingual Free Wall article. */
+.qra-page .qra-article :is(.qra-header,.qra-copy){max-width:700px}
+.qra-page .qra-header h1{font-size:clamp(35px,5vw,51px);text-wrap:balance}
+.qra-page .qra-header .lead{font-size:clamp(17px,2.2vw,20px);line-height:1.55;font-weight:500;max-width:65ch;margin:0;color:#3b4e53}
+.qra-page .qra-copy p.dialog{font-family:var(--serif);font-size:clamp(21px,2.65vw,27px);line-height:1.48;color:#765023;margin:23px 0 23px 8px}
+.qra-page .qra-copy h2{color:#543d24;margin:34px 0 15px;font-family:var(--serif);font-weight:500;font-size:clamp(25px,3vw,32px);line-height:1.22;text-wrap:pretty;letter-spacing:-.018em}
+.qra-page .qra-copy h2.major{color:#1b292e;font-size:clamp(27px,3.8vw,38px);padding-top:30px;border-top:1px solid #e3dccf}
+.qra-page .qra-copy blockquote{font-style:italic}
+.qra-page .qra-copy p.fine{font-size:15px;line-height:1.65;color:#5a6264;font-style:italic}
+.qra-page .qra-copy .links{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;margin:27px 0 16px}
+.qra-page .qra-copy a.action{display:inline-flex;align-items:center;justify-content:center;gap:13px;padding:12px 21px;font-size:15px;font-weight:650;background:#1b2b30;color:white;text-decoration:none;line-height:1.4;border-radius:32px}
+.qra-page .action::after{content:"→";color:#eac48b;font-size:19px}
+.qra-page .qra-copy a.action:hover{background:#594125}
+.qra-page .qra-copy a.domain{font-weight:600;text-decoration:none;font-size:14px}
+.qra-page .qra-copy a.domain:hover{text-decoration:underline}
+@media(max-width:670px){
+ .qra-page .qra-article{padding:24px 16px}
+ .qra-page .qra-copy blockquote{padding:17px;margin:25px 0}
+ .qra-page .qra-copy h2.major{margin-top:28px;padding-top:24px}
+ .qra-page .qra-figure{margin:23px -6px}
+ .qra-page .qra-copy .links{gap:12px;margin:18px 0 2px}
+}

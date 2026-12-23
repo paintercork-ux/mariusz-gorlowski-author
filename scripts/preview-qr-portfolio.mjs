@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 const browser=await chromium.launch({headless:true});
 await fs.mkdir('qr-preview',{recursive:true});
 const metrics=[];
+const published=JSON.parse(await fs.readFile('data/publications.json','utf8'))
+  .filter(p=>p.type==='qr_finder'&&(p.featured||p.status==='published'));
 try {
  for(const [name,width,height] of [['phone',390,844],['desktop',1440,1000],['small-phone',320,700],['tablet',768,1024]]) {
   const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
@@ -23,7 +25,7 @@ try {
       const plantThumbnail=kind!=='articles'||!!document.querySelector('.qfp-article-entry img[src="/assets/qr-finder/editorial/stickers-plant.webp"]');
       return {viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,cards,missing,centeredBooks,fiveTagImages,fullTagThumbs,plantThumbnail};
     },{kind});
-    assert.equal(info.cards.length,4);
+    assert.equal(info.cards.length,kind==='system'?4:published.length-1);
     assert.ok(info.scrollWidth<=width+1,JSON.stringify(info));
     assert.deepEqual(info.missing,[]);
     assert.ok(info.centeredBooks&&info.fiveTagImages&&info.fullTagThumbs&&info.plantThumbnail,JSON.stringify(info));
@@ -50,6 +52,26 @@ try {
       await page.screenshot({path:'qr-preview/'+lang+'-'+kind+'-'+name+'.png',fullPage:true,animations:'disabled'});
       if(kind==='system')await page.locator('.qfp-products').screenshot({path:'qr-preview/'+lang+'-products-'+name+'.png',animations:'disabled'});
     }
+   }
+   const article=prefix+'qr-finder/articles/free-tools/';
+   const response=await page.goto('http://127.0.0.1:8765/'+article,{waitUntil:'domcontentloaded'});
+   assert.equal(response.status(),200);
+   const report=await page.evaluate(async()=>{
+     const images=[...document.querySelectorAll('article figure img')];
+     for(const image of images) image.loading='eager';
+     await Promise.all(images.map(image=>image.decode()));
+     await document.fonts.ready;
+     return {width:document.documentElement.scrollWidth,images:images.length,
+       canonical:document.querySelector('link[rel=canonical]').href,
+       links:[...document.querySelectorAll('article a.action')].map(a=>a.href)};
+   });
+   assert.equal(report.images,3);
+   assert.ok(report.width<=width+1,JSON.stringify(report));
+   assert.equal(report.canonical,'https://mariuszgorlowski.com/'+article);
+   assert.deepEqual(report.links,['https://getqrfinder.com/wallpapers','https://getqrfinder.com/']);
+   metrics.push({name,lang,kind:'free-tools',...report});
+   if(name==='phone'||name==='desktop'){
+     await page.screenshot({path:'qr-preview/'+lang+'-free-tools-'+name+'.png',fullPage:true,animations:'disabled'});
    }
   }
   await page.close();
