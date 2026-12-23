@@ -16,7 +16,7 @@ import re
 from datetime import date
 from build_essay_newsletter import write_essay_feeds
 from build_newsletter import write_newsletters
-from build_reader_pages import reader_path, write_reading_pages
+from build_reader_pages import reader_path, series_figure, write_reading_pages
 from essay_cards import essay_listing
 from qr_article_cards import qr_listing
 
@@ -50,6 +50,14 @@ def essay_full_text(item, lang):
     blocks = re.split(r"\n\s*\n", src.read_text(encoding="utf-8").strip())
     if blocks and blocks[0].strip().removeprefix("# ").casefold() == title.casefold():
         blocks.pop(0)
+    meta = pl[item["id"]] if lang == "pl" else item
+    figures = {}
+    for image, local in zip(item.get("inline_images", []), meta.get("inline_images", []), strict=True):
+        anchor = local["after"]
+        if blocks.count(anchor) != 1 or anchor in figures:
+            raise ValueError(f'Expected a unique illustration anchor in {src}: {anchor}')
+        figures[anchor] = series_figure(image, local, lang)
+    divider = blocks.index("---") if figures and "---" in blocks else None
     output = []
     for index, block in enumerate(blocks):
         block = " ".join(block.split())
@@ -64,7 +72,11 @@ def essay_full_text(item, lang):
         if item.get("editorial"):
             if index == 0:
                 klass = "editorial-opening"
-            elif index + 1 < len(blocks) and blocks[index + 1].strip() == "Mariusz Gorlowski":
+            elif divider is not None and index == divider - 2:
+                klass = "series-ending-first"
+            elif divider is not None and index == divider - 1:
+                klass = "series-ending-last"
+            elif divider is None and index + 1 < len(blocks) and blocks[index + 1].strip() == "Mariusz Gorlowski":
                 klass = "editorial-closing"
             elif label in ("References and scientific context", "Źródła i kontekst naukowy"):
                 klass = "v4-research-label"
@@ -77,6 +89,8 @@ def essay_full_text(item, lang):
             output.append(f'<p class="v4-source-link"><a href="{safe}" target="_blank" rel="noopener noreferrer">{escape(block)}</a></p>')
         else:
             output.append(f"<p{attr}>{inline_text(block)}</p>")
+        if blocks[index] in figures:
+            output.append(figures[blocks[index]])
     return "\n".join(output)
 
 def date_label(s, lang):

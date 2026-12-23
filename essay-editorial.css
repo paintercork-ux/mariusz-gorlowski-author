@@ -9,6 +9,12 @@
 .reader-editorial .reader-rule{margin-bottom:28px}
 .reader-editorial .reader-illustration{max-width:1040px;margin:24px auto 34px}
 .reader-editorial .reader-illustration a{display:block}
+/* Align all illustrations and retain the same text width between them. */
+.reader-series .essay-reader-body{max-width:1040px}
+.reader-series .essay-reader-body>:is(p,hr){max-width:760px;margin-inline:auto}
+.reader-series .essay-reader-body :is(.series-ending-first,.series-ending-last){font-family:Georgia,"Times New Roman",serif;font-size:1.16em;line-height:1.55;color:#533f27;font-style:italic}
+.reader-series .essay-reader-body .series-ending-first{margin-bottom:.5em;break-after:avoid}
+.reader-series .reader-illustration{break-inside:avoid}
 .reader-editorial .reader-illustration img{width:100%;height:auto;border-radius:11px;box-shadow:0 5px 24px #15110d18}
 .reader-editorial .reader-illustration figcaption{font-size:12px;color:#687275;padding:3px 6px 0}
 .reader-editorial .essay-reader-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#354348;line-height:1.8}
