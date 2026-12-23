@@ -12,7 +12,8 @@ test('Bilingual QR FINDER portfolio preserves copper, product types, Books, priv
  assert.match(css,/tags\.webp"\][\s\S]*?object-fit:contain/);
  assert.ok(existsSync(new URL('../assets/qr-finder/editorial/tag-silicone.webp',import.meta.url)));
  const items=JSON.parse(read('data/publications.json')).filter(p=>p.type==='qr_finder');
- assert.equal(items.length,5);
+ assert.equal(items.length,6);
+ assert.ok(items.some(item=>item.article_slug==='free-tools'&&item.status==='published'));
  for(const prefix of ['', 'pl/']){
   const page=read(prefix+'qr-finder/index.html');
   assert.equal((page.match(/class="qfp-card"/g)||[]).length,4);
@@ -30,7 +31,7 @@ test('Bilingual QR FINDER portfolio preserves copper, product types, Books, priv
   assert.doesNotMatch(page,/<video[^>]*\bautoplay\b/);
   const archive=read(prefix+'qr-finder/articles/index.html');
   assert.equal((archive.match(/class="qfp-article-feature"/g)||[]).length,1);
-  assert.equal((archive.match(/class="qfp-article-entry"/g)||[]).length,4);
+  assert.equal((archive.match(/class="qfp-article-entry"/g)||[]).length,items.length-1);
   assert.match(archive,/stickers-plant\.webp/);
   assert.doesNotMatch(archive,/stickers-tools\.webp/);
   assert.doesNotMatch(archive,/href="https:\/\/(www\.)?(facebook|linkedin)\.com/);

@@ -51,6 +51,20 @@
     "editorial": true
   },
   {
+    "id": "2026-12-23-qr-free-tools",
+    "type": "qr_finder",
+    "date": "2026-12-23",
+    "title": "Not Everything Needs a Price Tag.",
+    "description": "A lock screen wallpaper, a QR code generator, a scanner and the QR FINDER app. All four are free to use.",
+    "article_image_alt": "A woman on the phone rests a hand on the shoulder of an older woman sitting beside her at a bus stop.",
+    "links": [],
+    "featured": false,
+    "display_order": 0,
+    "status": "published",
+    "article_slug": "free-tools",
+    "article_image": "/assets/qr-finder/articles/free-tools-bus-stop.jpg"
+  },
+  {
     "id": "2026-12-14-qr-vehicle-book",
     "type": "qr_finder",
     "date": "2026-12-14",
