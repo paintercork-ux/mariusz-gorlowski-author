@@ -153,6 +153,18 @@ def reader_bookmark_ui(lang):
     return button, controls
 
 
+def series_figure(image, meta, lang, *, cover=False):
+    src = escape(image["image"], quote=True)
+    alt = escape(meta["image_alt"], quote=True)
+    label = "Otwórz ilustrację w pełnym rozmiarze" if lang == "pl" else "Open the illustration at full size"
+    priority = 'fetchpriority="high"' if cover else 'loading="lazy"'
+    return (
+        f'<figure class="reader-illustration"><a href="{src}" aria-label="{label} — {alt}">'
+        f'<img src="{src}" width="{int(image["image_width"])}" height="{int(image["image_height"])}" '
+        f'alt="{alt}" decoding="async" {priority}></a></figure>'
+    )
+
+
 def reader_html(item, lang, translations, render_body, date_label, next_item, quotes):
     polish = lang == "pl"
     article = item["type"] in {"atlas", "article"}
@@ -183,17 +195,23 @@ def reader_html(item, lang, translations, render_body, date_label, next_item, qu
     og_image = ORIGIN + (image_path or "/assets/cover.webp")
     reader_css_version = "20261126-essay-illustration-1" if image_path else reader_version
     editorial = item.get("editorial", False) and item["type"] == "essay"
+    series = editorial and bool(item.get("inline_images"))
     editorial_class = " reader-editorial" if editorial else ""
-    editorial_css = '<link rel="stylesheet" href="/essay-editorial.css?v=20261215">\n' if editorial else ""
+    if series:
+        editorial_class += " reader-series"
+    version = "20261223" if series else "20261215"
+    editorial_css = f'<link rel="stylesheet" href="/essay-editorial.css?v={version}">\n' if editorial else ""
     illustration = ""
-    if image_path:
+    if series:
+        illustration = series_figure(item, meta, lang, cover=True) + "\n"
+    elif image_path:
         alt = escape(meta["image_alt"], quote=True)
         illustration = (
             f'<figure class="reader-illustration"><img src="{escape(image_path, quote=True)}" '
             f'width="{int(item["image_width"])}" height="{int(item["image_height"])}" '
             f'alt="{alt}" decoding="async"></figure>\n'
         )
-    if editorial and illustration:
+    if editorial and illustration and not series:
         full_size = "Otwórz ilustrację w pełnym rozmiarze" if polish else "Open the illustration at full size"
         caption = "Ilustracja wygenerowana przy użyciu AI." if polish else "Illustration generated with AI."
         illustration = illustration.replace("<img ", f'<a href="{escape(image_path, quote=True)}" aria-label="{full_size}"><img ', 1)
@@ -214,6 +232,8 @@ def reader_html(item, lang, translations, render_body, date_label, next_item, qu
             reader_meta = escape(meta["region"])
     else:
         reader_meta = f'<time datetime="{item["date"]}">{date_label(item["date"], lang)}</time><span class="reader-published">{published}</span>'
+        if meta.get("occasion"):
+            reader_meta += f'<span>{escape(meta["occasion"])}</span>'
     published_schema = {"datePublished": item["date"]} if not (article or story) else {}
     quote_script = "" if story else '<script src="/reader-quotes.js?v=20261120-download-time-1" defer></script>'
     newsletter_head = "<!-- AUTO:NEWSLETTER_HEAD:START --><!-- AUTO:NEWSLETTER_HEAD:END -->\n" if item["type"] == "essay" else ""

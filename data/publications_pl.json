@@ -68,5 +68,22 @@
     "description": "Dokąd dojdziemy, gdy w tej podróży nie będzie już potrzebny żaden wędrowiec?",
     "slug": "mapa-bez-wedrowca",
     "image_alt": "Starszy profesor prowadzi wykład w niemal pustej auli, a dwoje studentów patrzy na telefon i laptop."
+  },
+  "2026-12-23-on-the-other-side-of-silence": {
+    "title": "Po drugiej stronie ciszy",
+    "description": "Zanim nauczyliśmy się zadawać pytania maszynom, które odpowiadają nam w ułamku sekundy, pisaliśmy listy do kogoś, kogo nigdy nie widzieliśmy.",
+    "slug": "po-drugiej-stronie-ciszy",
+    "image_alt": "Choinka, prezent i zawieszona w powietrzu czerwona czapka Świętego Mikołaja.",
+    "occasion": "Esej na Wigilię",
+    "inline_images": [
+      {
+        "after": "Dopiero kiedy sami zostajemy rodzicami, zaczynamy rozumieć, jak wiele zawdzięczamy ludziom, którzy kiedyś robili to samo dla nas.",
+        "image_alt": "Starsza mama w progu domu przytula syna i dwoje wnucząt."
+      },
+      {
+        "after": "I być może wcale nie chodzi o prezent.",
+        "image_alt": "Ojciec trzyma dziecięcy list. W szybie widać, jak przed laty pomagał synowi go napisać. Obok leży telefon."
+      }
+    ]
   }
 }
