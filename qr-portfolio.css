@@ -13,7 +13,11 @@
 .qr-portfolio figure{margin:0}
 .qr-portfolio figure img{display:block;width:100%;height:auto;border-radius:9px}
 .qr-portfolio figcaption{font-size:12px;line-height:1.5;color:#687275;padding-top:9px}
-.qr-portfolio .qfp-status{margin:19px 0 0}
+.qr-portfolio .qfp-status{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:14px;line-height:1.55;color:#295d49;margin-top:18px}
+.qr-portfolio .qfp-live-dot{width:9px;height:9px;border-radius:50%;background:#26825a;box-shadow:0 0 0 3px #26825a18}
+.qr-portfolio .qfp-status time{white-space:nowrap}
+.qr-portfolio .qfp-visit{gap:9px;min-height:46px;font-size:14px;padding:10px 15px;max-width:100%;text-align:center}
+.qr-portfolio .qfp-story a:not(.btn):not(.qfp-link){color:#785021;text-underline-offset:3px}
 .qr-portfolio .qfp-section{margin-top:clamp(30px,5vw,54px);padding-top:clamp(24px,3.8vw,40px);border-top:1px solid var(--qfp-line)}
 .qr-portfolio .qfp-section-intro{max-width:76ch;margin:0 0 23px;color:#425357;font-size:16px;line-height:1.65}
 .qr-portfolio .qfp-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,22px);align-items:stretch;grid-auto-rows:1fr}
@@ -67,6 +71,10 @@
 .qr-editorial .qfp-article-entry .qfp-link{font-size:13px;min-height:40px}
 @media(max-width:820px){.qr-editorial .qfp-article-grid{grid-template-columns:minmax(0,1fr)}.qr-editorial .qfp-article-entry{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}.qr-portfolio .qfp-book-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){
+ .qr-portfolio .qfp-hero .qfp-links{gap:4px 14px}
+ .qr-portfolio .qfp-hero .qfp-visit{width:100%;font-size:13px;padding:10px 6px}
+ .qr-portfolio .qfp-hero .qfp-link{justify-content:center;flex:1}
+ .qr-portfolio .qfp-status{font-size:13px}
  .qr-portfolio .qfp-hero,.qr-editorial .qfp-article-feature,.qr-portfolio .qfp-story,.qr-portfolio .qfp-books{grid-template-columns:minmax(0,1fr);gap:18px}
  .qr-portfolio .qfp-shell,.qr-editorial .v4-publications{padding:17px}
  .qr-portfolio .qfp-hero{padding:14px}
