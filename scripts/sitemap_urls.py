@@ -61,6 +61,7 @@ def merge_sitemap(path, additions=()):
             changed = True
     if changed:
         ET.register_namespace("", NS)
+        ET.register_namespace("image", "http://www.google.com/schemas/sitemap-image/1.1")
         root.text = "\n  "
         for entry in root:
             entry.tail = "\n  "

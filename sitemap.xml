@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mariuszgorlowski.com/</loc></url>
   <url><loc>https://mariuszgorlowski.com/pl/</loc></url>
   <url><loc>https://mariuszgorlowski.com/notebook/</loc></url>
@@ -70,4 +70,24 @@
   <url><loc>https://mariuszgorlowski.com/pl/writing/essays/po-drugiej-stronie-ciszy/</loc></url>
   <url><loc>https://mariuszgorlowski.com/qr-finder/articles/free-tools/</loc></url>
   <url><loc>https://mariuszgorlowski.com/pl/qr-finder/articles/free-tools/</loc></url>
+  <url>
+    <loc>https://mariuszgorlowski.com/writing/media-press/</loc>
+    <image:image><image:loc>https://mariuszgorlowski.com/assets/press/mariusz-gorlowski-the-transition-code-book-mockup.webp</image:loc></image:image>
+    <image:image><image:loc>https://mariuszgorlowski.com/assets/press/mariusz-gorlowski-portrait.webp</image:loc></image:image>
+    <image:image><image:loc>https://mariuszgorlowski.com/assets/press/mariusz-gorlowski-qr-finder-founder.webp</image:loc></image:image>
+    <image:image><image:loc>https://mariuszgorlowski.com/assets/press/mariusz-gorlowski-the-transition-code-cover-concept.webp</image:loc></image:image>
+    <image:image><image:loc>https://mariuszgorlowski.com/assets/press/mariusz-gorlowski-on-the-other-side-of-silence.jpg</image:loc></image:image>
+    <image:image><image:loc>https://mariuszgorlowski.com/assets/press/mariusz-gorlowski-qr-finder-tags.webp</image:loc></image:image>
+    <image:image><image:loc>https://mariuszgorlowski.com/assets/press/mariusz-gorlowski-qr-finder-lock-screens.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://mariuszgorlowski.com/pl/writing/dla-mediow/</loc>
+    <image:image><image:loc>https://mariuszgorlowski.com/assets/press/mariusz-gorlowski-the-transition-code-book-mockup.webp</image:loc></image:image>
+    <image:image><image:loc>https://mariuszgorlowski.com/assets/press/mariusz-gorlowski-portrait.webp</image:loc></image:image>
+    <image:image><image:loc>https://mariuszgorlowski.com/assets/press/mariusz-gorlowski-qr-finder-founder.webp</image:loc></image:image>
+    <image:image><image:loc>https://mariuszgorlowski.com/assets/press/mariusz-gorlowski-the-transition-code-cover-concept.webp</image:loc></image:image>
+    <image:image><image:loc>https://mariuszgorlowski.com/assets/press/mariusz-gorlowski-on-the-other-side-of-silence.jpg</image:loc></image:image>
+    <image:image><image:loc>https://mariuszgorlowski.com/assets/press/mariusz-gorlowski-qr-finder-tags.webp</image:loc></image:image>
+    <image:image><image:loc>https://mariuszgorlowski.com/assets/press/mariusz-gorlowski-qr-finder-lock-screens.jpg</image:loc></image:image>
+  </url>
 </urlset>

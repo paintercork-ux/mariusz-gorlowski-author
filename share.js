@@ -4,18 +4,24 @@ const ui = isPolish ? {
   intro: 'Skopiuj link i prześlij go wybranej osobie lub udostępnij w swoim serwisie społecznościowym.',
   link: 'Link do strony', copy: 'Kopiuj link', copied: 'Link skopiowany.',
   manual: 'Link jest zaznaczony. Wybierz „Kopiuj” z menu urządzenia.',
-  text: 'Mariusz Gorlowski — autor, eseista i twórca QR FINDER.',
+  text: 'Mariusz Gorlowski — autor, eseista, przedsiębiorca i założyciel QR FINDER.',
 } : {
   title: 'Share this website', close: 'Close',
   intro: 'Copy the link to send it to someone or share it on social media.',
   link: 'Website link', copy: 'Copy link', copied: 'Link copied.',
   manual: 'The link is selected. Choose “Copy” from your device’s menu.',
-  text: 'Mariusz Gorlowski — writer, essayist and founder of QR FINDER.',
+  text: 'Mariusz Gorlowski — author, essayist, entrepreneur and founder of QR FINDER.',
 };
 const shareData = {
   title: 'Mariusz Gorlowski', text: ui.text,
   url: 'https://mariuszgorlowski.com' + (isPolish ? '/pl/' : '/'),
 };
+
+if (document.querySelector('[data-share-press]')) {
+  shareData.title = document.title;
+  shareData.url = document.querySelector('link[rel="canonical"]').href;
+  shareData.text = document.querySelector('meta[name="description"]').content;
+}
 
 let shareDialog;
 function showLinkDialog() {
