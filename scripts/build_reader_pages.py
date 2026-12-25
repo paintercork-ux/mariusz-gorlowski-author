@@ -244,7 +244,7 @@ def reader_html(item, lang, translations, render_body, date_label, next_item, qu
         "inLanguage": lang, **published_schema,
         **({"image": og_image} if image_path else {}),
         "mainEntityOfPage": ORIGIN + path,
-        "author": {"@type": "Person", "name": "Mariusz Gorlowski", "url": ORIGIN + "/"},
+        "author": {"@type": "Person", "@id": ORIGIN + "/#author", "name": "Mariusz Gorlowski", "url": ORIGIN + "/"},
     }, ensure_ascii=False).replace("<", "\\u003c")
     return f'''<!doctype html>
 <html lang="{lang}"><head>
