@@ -17,7 +17,7 @@ const shareData = {
   url: 'https://mariuszgorlowski.com' + (isPolish ? '/pl/' : '/'),
 };
 
-if (document.querySelector('[data-share-press]')) {
+if (document.querySelector('[data-share-press], [data-share-article]')) {
   shareData.title = document.title;
   shareData.url = document.querySelector('link[rel="canonical"]').href;
   shareData.text = document.querySelector('meta[name="description"]').content;
