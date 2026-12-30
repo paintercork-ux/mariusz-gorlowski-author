@@ -95,5 +95,24 @@
     "title": "To działa!",
     "description": "Jeden samochód. Jedna naklejka. 49 nowych skanów. Na tylnej szybie mojego Renault Kadjara nakleiłem kod QR. Czy ktoś na parkingu wyciągnie telefon?",
     "article_image_alt": "Naklejka QR FINDER na tylnej szybie mojego czerwonego Renault Kadjara i dwa zrzuty ekranu z licznikiem. 52 skany łącznie i 50 od północy."
+  },
+  "2026-12-31-nothing-will-change-at-midnight": {
+    "title": "O północy nic się nie zmieni",
+    "subtitle": "Rok bliżej nieznanego",
+    "description": "Dwadzieścia siedem lat temu obawialiśmy się, że o północy komputery przestaną działać. Dzisiaj powinniśmy chyba zacząć zastanawiać się nad tym, co się stanie, jeżeli będą działały zbyt dobrze.",
+    "slug": "o-polnocy-nic-sie-nie-zmieni",
+    "image_alt": "Komputer z datą 31.12.1999, telefon z datą 31.12.2026 i laptop z życzeniami od AI. „Szczęśliwego Nowego Roku. Możesz już odpocząć. Nie potrzebuję już Twojej pomocy.”",
+    "occasion": "Esej sylwestrowy",
+    "inline_images": [
+      {
+        "after": "Ale czy naprawdę wszystko, co wydarzyłoby się w ciągu tych kilku godzin, było stratą czasu?",
+        "image_alt": "Telefon pokazuje fazy Księżyca na otwartej encyklopedii astronomicznej."
+      },
+      {
+        "after": "Dziesięć sekund.",
+        "image_alt": "Sylwestrowe fajerwerki nad miastem widziane z pustej serwerowni."
+      }
+    ],
+    "image": "/assets/essay-midnight-pl.jpg"
   }
 }
