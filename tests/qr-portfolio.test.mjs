@@ -12,7 +12,8 @@ test('Bilingual QR FINDER portfolio preserves copper, product types, Books, priv
  assert.match(css,/tags\.webp"\][\s\S]*?object-fit:contain/);
  assert.ok(existsSync(new URL('../assets/qr-finder/editorial/tag-silicone.webp',import.meta.url)));
  const items=JSON.parse(read('data/publications.json')).filter(p=>p.type==='qr_finder');
- assert.equal(items.length,6);
+ assert.equal(items.length,7);
+ assert.ok(items.some(item=>item.article_slug==='it-works'&&item.status==='published'));
  assert.ok(items.some(item=>item.article_slug==='free-tools'&&item.status==='published'));
  for(const prefix of ['', 'pl/']){
   const page=read(prefix+'qr-finder/index.html');

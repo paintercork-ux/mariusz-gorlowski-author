@@ -90,5 +90,10 @@
     "title": "Nie wszystko musi kosztować.",
     "description": "Tapety na ekran blokady, generator i skaner kodów QR oraz aplikacja QR FINDER. Z każdego z tych narzędzi możesz skorzystać bezpłatnie.",
     "article_image_alt": "Kobieta rozmawia przez telefon i trzyma dłoń na ramieniu starszej pani siedzącej obok niej na przystanku."
+  },
+  "2026-12-30-qr-it-works": {
+    "title": "To działa!",
+    "description": "Jeden samochód. Jedna naklejka. 49 nowych skanów. Na tylnej szybie mojego Renault Kadjara nakleiłem kod QR. Czy ktoś na parkingu wyciągnie telefon?",
+    "article_image_alt": "Naklejka QR FINDER na tylnej szybie mojego czerwonego Renault Kadjara i dwa zrzuty ekranu z licznikiem. 52 skany łącznie i 50 od północy."
   }
 }

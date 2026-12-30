@@ -51,6 +51,20 @@
     "editorial": true
   },
   {
+    "id": "2026-12-30-qr-it-works",
+    "type": "qr_finder",
+    "date": "2026-12-30",
+    "title": "It Works!",
+    "description": "One car. One sticker. 49 new scans. I put a QR code on the rear window of my Renault Kadjar and went shopping. Would anyone in the car park take out their phone?",
+    "article_image_alt": "A QR FINDER sticker on the rear window of my red Renault Kadjar and two screenshots showing 52 scans in total and 50 since midnight.",
+    "links": [],
+    "featured": false,
+    "display_order": 0,
+    "status": "published",
+    "article_slug": "it-works",
+    "article_image": "/assets/qr-finder/articles/it-works-card.jpg"
+  },
+  {
     "id": "2026-12-23-qr-free-tools",
     "type": "qr_finder",
     "date": "2026-12-23",
