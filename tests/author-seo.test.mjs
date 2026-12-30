@@ -6,6 +6,7 @@ const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8'
 const site = 'https://mariuszgorlowski.com/';
 const qr = 'https://getqrfinder.com/';
 const authorId = site + '#author';
+const facebook = 'https://www.facebook.com/MariuszGorlowskiAuthor/';
 const links = [...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
 
 function structured(html, page) {
@@ -32,7 +33,7 @@ for (const prefix of ['', 'pl/']) {
     const project = structured(page, site + prefix + 'qr-finder/');
     checkAuthor(profile.mainEntity, prefix);
     assert.deepEqual(profile.mainEntity.sameAs.toSorted(), [
-      'https://www.facebook.com/122101706787546956',
+      facebook,
       'https://www.linkedin.com/in/mariusz-gorlowski-9a982844a/',
       'https://www.youtube.com/@MariuszGorlowski'
     ]);
@@ -45,6 +46,15 @@ for (const prefix of ['', 'pl/']) {
     }
     assert.match(page, /class="[^"]*qfp-visit" href="https:\/\/getqrfinder\.com\/"/);
     assert.doesNotMatch(page, /preparing for the official launch|public launch when confirmed|przygotowania do oficjalnej premiery|terminie publicznego uruchomienia/i);
+  });
+
+  test(prefix + 'profile, press and essay pages link to the public Facebook page', () => {
+    const press = prefix ? 'pl/writing/dla-mediow/' : 'writing/media-press/';
+    for (const route of [prefix, press, prefix + 'writing/essays/']) {
+      const html = read(route + 'index.html');
+      const targets = [...html.matchAll(/<a\b[^>]*\bhref="(https:\/\/www\.facebook\.com\/[^"]*)"/g)];
+      assert.deepEqual(targets.map(match => match[1]), [facebook], route);
+    }
   });
 }
 
