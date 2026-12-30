@@ -58,6 +58,9 @@ def essay_full_text(item, lang):
             raise ValueError(f'Expected a unique illustration anchor in {src}: {anchor}')
         figures[anchor] = series_figure(image, local, lang)
     divider = blocks.index("---") if figures and "---" in blocks else None
+    if item.get("closing_quote"):
+        # The closing couplet precedes the greeting and signature.
+        divider = len(blocks) - 2
     output = []
     for index, block in enumerate(blocks):
         block = " ".join(block.split())

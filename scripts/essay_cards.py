@@ -9,7 +9,7 @@ def _meta(item, lang, translations):
 def _image(item, meta, href, eager=False):
     card = bool(item.get("card_image"))
     stem = "card_image" if card else "image"
-    src = item.get(stem)
+    src = meta.get(stem) or item.get(stem)
     if not src:
         return ""
     alt = meta.get(stem + "_alt", item.get(stem + "_alt", ""))

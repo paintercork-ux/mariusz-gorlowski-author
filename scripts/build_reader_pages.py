@@ -191,7 +191,7 @@ def reader_html(item, lang, translations, render_body, date_label, next_item, qu
     en_current = ' aria-current="page"' if not polish else ""
     pl_current = ' aria-current="page"' if polish else ""
     reader_version = "20261120-bookmark-3"
-    image_path = item.get("image") if item["type"] == "essay" else None
+    image_path = (meta.get("image") or item.get("image")) if item["type"] == "essay" else None
     og_image = ORIGIN + (image_path or "/assets/cover.webp")
     reader_css_version = "20261126-essay-illustration-1" if image_path else reader_version
     editorial = item.get("editorial", False) and item["type"] == "essay"
@@ -203,7 +203,7 @@ def reader_html(item, lang, translations, render_body, date_label, next_item, qu
     editorial_css = f'<link rel="stylesheet" href="/essay-editorial.css?v={version}">\n' if editorial else ""
     illustration = ""
     if series:
-        illustration = series_figure(item, meta, lang, cover=True) + "\n"
+        illustration = series_figure({**item, "image": image_path}, meta, lang, cover=True) + "\n"
     elif image_path:
         alt = escape(meta["image_alt"], quote=True)
         illustration = (
@@ -234,6 +234,7 @@ def reader_html(item, lang, translations, render_body, date_label, next_item, qu
         reader_meta = f'<time datetime="{item["date"]}">{date_label(item["date"], lang)}</time><span class="reader-published">{published}</span>'
         if meta.get("occasion"):
             reader_meta += f'<span>{escape(meta["occasion"])}</span>'
+    subtitle = (f'<p style="font:italic 1.3rem/1.4 Georgia,serif;color:#775c37;max-width:760px;margin:10px auto 0">{escape(meta["subtitle"])}</p>' if meta.get("subtitle") else "")
     published_schema = {"datePublished": item["date"]} if not (article or story) else {}
     quote_script = "" if story else '<script src="/reader-quotes.js?v=20261120-download-time-1" defer></script>'
     newsletter_head = "<!-- AUTO:NEWSLETTER_HEAD:START --><!-- AUTO:NEWSLETTER_HEAD:END -->\n" if item["type"] == "essay" else ""
@@ -280,7 +281,7 @@ def reader_html(item, lang, translations, render_body, date_label, next_item, qu
 <div class="reader-size" role="group" aria-label="{group_label}"><button type="button" data-reader-smaller aria-label="{smaller}" title="{smaller}" disabled>A−</button><button type="button" data-reader-larger aria-label="{larger}" title="{larger}" disabled>A+</button></div></div>
 {bookmark_controls}
 <article aria-labelledby="reader-title"><div class="reader-meta">{reader_meta}</div>
-<h1 class="reader-title" id="reader-title">{title}</h1>
+<h1 class="reader-title" id="reader-title">{title}</h1>{subtitle}
 <p class="reader-byline">Mariusz Gorlowski</p><hr class="reader-rule" aria-hidden="true">
 {illustration}<div class="essay-reader-body" data-reader-body>
 {render_body(item, lang)}
